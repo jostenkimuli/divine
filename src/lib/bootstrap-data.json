@@ -1,0 +1,506 @@
+{
+  "organization": {
+    "name": "Annointed Divine Word Ministries International",
+    "shortName": "ADWMI",
+    "timezone": "Africa/Kampala",
+    "currency": "UGX",
+    "email": "adwminternationalkampala@gmail.com",
+    "phones": [
+      "+256702021438",
+      "+256701204710",
+      "+256755821097",
+      "+256785441246"
+    ],
+    "address": "Kawempe – Nakamilo, behind Europet petrol station, opposite NIRA",
+    "city": "Kampala, Uganda",
+    "languages": [
+      "English",
+      "Luganda",
+      "Kiswahili",
+      "Others"
+    ],
+    "vision": "Restoring lives, Equipping leaders & Transforming generations.",
+    "mission": "To demonstrate God's divine power through healing, deliverance, and prophetic worship while discipling and supporting people of all ages to fulfill their destiny."
+  },
+  "schedules": [
+    {
+      "title": "Morning Service",
+      "dayOfWeek": 7,
+      "startTime": "07:00",
+      "endTime": "10:00",
+      "venue": "Kawempe – Nakamilo",
+      "description": "Sunday morning worship",
+      "sortOrder": 1
+    },
+    {
+      "title": "Second Service",
+      "dayOfWeek": 7,
+      "startTime": "10:00",
+      "endTime": "14:00",
+      "venue": "Kawempe – Nakamilo",
+      "description": "Time to be confirmed: starts at the morning service end time",
+      "sortOrder": 2,
+      "needsReview": true
+    },
+    {
+      "title": "Evening Service",
+      "dayOfWeek": 7,
+      "startTime": "17:00",
+      "endTime": "20:30",
+      "venue": "Kawempe – Nakamilo",
+      "sortOrder": 3
+    },
+    {
+      "title": "Youth & Married(s) Fellowship",
+      "dayOfWeek": 1,
+      "startTime": "17:00",
+      "sortOrder": 4
+    },
+    {
+      "title": "Tuesday Service",
+      "dayOfWeek": 2,
+      "startTime": "17:00",
+      "endTime": "20:00",
+      "sortOrder": 5
+    },
+    {
+      "title": "Bible Study",
+      "dayOfWeek": 3,
+      "startTime": "18:00",
+      "endTime": "21:00",
+      "sortOrder": 6
+    },
+    {
+      "title": "Prayer Altar",
+      "dayOfWeek": 5,
+      "startTime": "17:00",
+      "endTime": "21:00",
+      "sortOrder": 7
+    }
+  ],
+  "ministries": [
+    {
+      "slug": "youth-and-marrieds-fellowship",
+      "name": "Youth & Married(s) Fellowship",
+      "description": "A midweek fellowship for young people and married couples, with time for connection, biblical learning and prayer.",
+      "meetingDetails": "Mondays · 5:00 PM"
+    },
+    {
+      "slug": "children-hub",
+      "name": "Children Hub",
+      "description": "A welcoming place for children to learn, grow and take part in age-appropriate ministry activities."
+    },
+    {
+      "slug": "youth-games",
+      "name": "Youth Games",
+      "description": "An activity-filled opportunity for young people to connect, build friendships and serve together."
+    }
+  ],
+  "funds": [
+    {
+      "code": "GENERAL",
+      "name": "General offering",
+      "isRestricted": false
+    },
+    {
+      "code": "BUILDING",
+      "name": "Building fund",
+      "isRestricted": true
+    },
+    {
+      "code": "MISSIONS",
+      "name": "Missions and outreach",
+      "isRestricted": true
+    },
+    {
+      "code": "WELFARE",
+      "name": "Welfare and care",
+      "isRestricted": true
+    }
+  ],
+  "servicePages": [
+    {
+      "slug": "morning-service",
+      "name": "Morning Service",
+      "dayLabel": "Sunday",
+      "timeLabel": "7:00 AM – 10:00 AM",
+      "description": "Start your Sunday with worship, prayer, and the Word in our morning service.",
+      "nextWorship": "Praise and worship team",
+      "nextTheme": "To be announced",
+      "nextPreacher": "To be announced",
+      "nextScriptures": "To be announced",
+      "previousStreamUrl": "https://youtube.com/live/FephsJw7QK0",
+      "previousStreamTitle": "Previous Morning Service",
+      "sortOrder": 1
+    },
+    {
+      "slug": "second-service",
+      "name": "Second Service",
+      "dayLabel": "Sunday",
+      "timeLabel": "10:00 AM – 2:00 PM",
+      "description": "Join the main Sunday celebration service for worship, the Word, and ministry.",
+      "nextWorship": "Praise and worship team",
+      "nextTheme": "To be announced",
+      "nextPreacher": "To be announced",
+      "nextScriptures": "To be announced",
+      "previousStreamUrl": "https://youtube.com/live/8c3i131tpgY",
+      "previousStreamTitle": "Previous Second Service",
+      "sortOrder": 2
+    },
+    {
+      "slug": "deliverance-service",
+      "name": "Deliverance Service",
+      "dayLabel": "Sunday",
+      "timeLabel": "5:00 PM – 8:30 PM",
+      "description": "An evening service focused on prayer, deliverance, and prophetic worship.",
+      "nextWorship": "Praise and worship team",
+      "nextTheme": "To be announced",
+      "nextPreacher": "To be announced",
+      "nextScriptures": "To be announced",
+      "previousStreamUrl": "https://youtube.com/live/gWumfOAuj7M",
+      "previousStreamTitle": "Previous Deliverance Service",
+      "sortOrder": 3
+    },
+    {
+      "slug": "tuesday-divine-connection-service",
+      "name": "Tuesday Divine Connection Service",
+      "dayLabel": "Tuesday",
+      "timeLabel": "5:00 PM – 8:00 PM",
+      "description": "A midweek service for worship, teaching, and divine connection in prayer.",
+      "nextWorship": "Praise and worship team",
+      "nextTheme": "To be announced",
+      "nextPreacher": "To be announced",
+      "nextScriptures": "To be announced",
+      "previousStreamUrl": "https://www.youtube.com/@AnnointedDivineWordMinistries",
+      "previousStreamTitle": "Previous Tuesday Divine Connection Service",
+      "sortOrder": 4
+    },
+    {
+      "slug": "friday-international-altar-service",
+      "name": "Friday International Altar Service",
+      "dayLabel": "Friday",
+      "timeLabel": "5:00 PM – 9:00 PM",
+      "description": "An international prayer altar gathering for intercession, healing, and deliverance.",
+      "nextWorship": "Praise and worship team",
+      "nextTheme": "To be announced",
+      "nextPreacher": "To be announced",
+      "nextScriptures": "To be announced",
+      "previousStreamUrl": "https://www.youtube.com/@AnnointedDivineWordMinistries",
+      "previousStreamTitle": "Previous Friday International Altar Service",
+      "sortOrder": 5
+    }
+  ],
+  "serviceHighlights": [
+    {
+      "serviceSlug": "morning-service",
+      "caption": "Worship moment",
+      "sortOrder": 1
+    },
+    {
+      "serviceSlug": "morning-service",
+      "caption": "Word ministration",
+      "sortOrder": 2
+    },
+    {
+      "serviceSlug": "morning-service",
+      "caption": "Congregation fellowship",
+      "sortOrder": 3
+    },
+    {
+      "serviceSlug": "second-service",
+      "caption": "Praise and worship",
+      "sortOrder": 1
+    },
+    {
+      "serviceSlug": "second-service",
+      "caption": "Message highlight",
+      "sortOrder": 2
+    },
+    {
+      "serviceSlug": "second-service",
+      "caption": "Prayer moment",
+      "sortOrder": 3
+    },
+    {
+      "serviceSlug": "deliverance-service",
+      "caption": "Prayer and deliverance",
+      "sortOrder": 1
+    },
+    {
+      "serviceSlug": "deliverance-service",
+      "caption": "Worship session",
+      "sortOrder": 2
+    },
+    {
+      "serviceSlug": "deliverance-service",
+      "caption": "Testimony moment",
+      "sortOrder": 3
+    },
+    {
+      "serviceSlug": "tuesday-divine-connection-service",
+      "caption": "Service highlight",
+      "sortOrder": 1
+    },
+    {
+      "serviceSlug": "tuesday-divine-connection-service",
+      "caption": "Worship and prayer",
+      "sortOrder": 2
+    },
+    {
+      "serviceSlug": "tuesday-divine-connection-service",
+      "caption": "Fellowship moment",
+      "sortOrder": 3
+    },
+    {
+      "serviceSlug": "friday-international-altar-service",
+      "caption": "Altar prayer",
+      "sortOrder": 1
+    },
+    {
+      "serviceSlug": "friday-international-altar-service",
+      "caption": "Worship session",
+      "sortOrder": 2
+    },
+    {
+      "serviceSlug": "friday-international-altar-service",
+      "caption": "Ministry moment",
+      "sortOrder": 3
+    }
+  ],
+  "serviceTestimonies": [
+    {
+      "serviceSlug": "morning-service",
+      "authorName": "Ministry Member",
+      "message": "The morning service was a blessing. Glory to God.",
+      "residence": "To be confirmed",
+      "kind": "testimony"
+    },
+    {
+      "serviceSlug": "second-service",
+      "authorName": "Online Viewer",
+      "message": "Thank you for the powerful message.",
+      "residence": "To be confirmed",
+      "kind": "comment"
+    },
+    {
+      "serviceSlug": "deliverance-service",
+      "authorName": "Congregation Member",
+      "message": "God moved mightily during deliverance prayers.",
+      "residence": "To be confirmed",
+      "kind": "testimony"
+    }
+  ],
+  "ministryPages": [
+    {
+      "slug": "pastoral-ministry",
+      "name": "Pastoral Ministry",
+      "description": "Pastoral care, prayer, teaching and support for the ministry community.",
+      "vision": "A church community shaped by attentive pastoral care and biblical discipleship.",
+      "mission": "To walk alongside members and families with prayer, counsel, teaching and practical support.",
+      "meetingDetails": "Contact the ministry office for pastoral care",
+      "streamUrl": "https://www.youtube.com/@AnnointedDivineWordMinistries",
+      "streamTitle": "Pastoral Ministry stream",
+      "sortOrder": 1
+    },
+    {
+      "slug": "youth-ministry",
+      "name": "Youth Ministry",
+      "description": "A place for young people to connect, grow in faith and serve together.",
+      "vision": "Young people rooted in Christ and equipped to lead.",
+      "mission": "To disciple young people through worship, teaching, fellowship and service.",
+      "meetingDetails": "Mondays · 5:00 PM",
+      "streamUrl": "https://www.youtube.com/@AnnointedDivineWordMinistries",
+      "streamTitle": "Youth Ministry stream",
+      "sortOrder": 2
+    },
+    {
+      "slug": "marrieds-ministry",
+      "name": "Marrieds Ministry",
+      "description": "Fellowship, teaching and support for married couples and families.",
+      "vision": "Strong godly families building a healthy church community.",
+      "mission": "To support couples through fellowship, prayer and biblical teaching.",
+      "meetingDetails": "Contact the ministry office for fellowship details",
+      "streamUrl": "https://www.youtube.com/@AnnointedDivineWordMinistries",
+      "streamTitle": "Marrieds Ministry stream",
+      "sortOrder": 3
+    },
+    {
+      "slug": "women-of-valor",
+      "name": "Women of Valor",
+      "description": "A women’s fellowship for prayer, discipleship, mentoring and service.",
+      "vision": "Women growing in faith and walking in purpose.",
+      "mission": "To encourage women in prayer, discipleship, leadership and service.",
+      "meetingDetails": "Contact the ministry office for meeting details",
+      "streamUrl": "https://www.youtube.com/@AnnointedDivineWordMinistries",
+      "streamTitle": "Women of Valor stream",
+      "sortOrder": 4
+    },
+    {
+      "slug": "praise-and-worship",
+      "name": "Praise and Worship",
+      "description": "The worship ministry leading the congregation into prayerful, Spirit-led praise.",
+      "vision": "A worshipping community that magnifies God in spirit and truth.",
+      "mission": "To serve the church through excellence, humility and prayerful musical worship.",
+      "meetingDetails": "Service times as published",
+      "streamUrl": "https://www.youtube.com/@AnnointedDivineWordMinistries",
+      "streamTitle": "Praise and Worship stream",
+      "sortOrder": 5
+    }
+  ],
+  "ministryHighlights": [
+    {
+      "ministrySlug": "pastoral-ministry",
+      "caption": "Ministry fellowship",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "pastoral-ministry",
+      "caption": "Worship and prayer",
+      "sortOrder": 2
+    },
+    {
+      "ministrySlug": "pastoral-ministry",
+      "caption": "Service moment",
+      "sortOrder": 3
+    },
+    {
+      "ministrySlug": "youth-ministry",
+      "caption": "Ministry fellowship",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "youth-ministry",
+      "caption": "Worship and prayer",
+      "sortOrder": 2
+    },
+    {
+      "ministrySlug": "youth-ministry",
+      "caption": "Service moment",
+      "sortOrder": 3
+    },
+    {
+      "ministrySlug": "marrieds-ministry",
+      "caption": "Ministry fellowship",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "marrieds-ministry",
+      "caption": "Worship and prayer",
+      "sortOrder": 2
+    },
+    {
+      "ministrySlug": "marrieds-ministry",
+      "caption": "Service moment",
+      "sortOrder": 3
+    },
+    {
+      "ministrySlug": "women-of-valor",
+      "caption": "Ministry fellowship",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "women-of-valor",
+      "caption": "Worship and prayer",
+      "sortOrder": 2
+    },
+    {
+      "ministrySlug": "women-of-valor",
+      "caption": "Service moment",
+      "sortOrder": 3
+    },
+    {
+      "ministrySlug": "praise-and-worship",
+      "caption": "Ministry fellowship",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "praise-and-worship",
+      "caption": "Worship and prayer",
+      "sortOrder": 2
+    },
+    {
+      "ministrySlug": "praise-and-worship",
+      "caption": "Service moment",
+      "sortOrder": 3
+    }
+  ],
+  "ministryLeaders": [
+    {
+      "ministrySlug": "pastoral-ministry",
+      "name": "Ministry Coordinator",
+      "role": "Coordinator",
+      "bio": "Name and photo to be confirmed by ministry leadership.",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "youth-ministry",
+      "name": "Ministry Coordinator",
+      "role": "Coordinator",
+      "bio": "Name and photo to be confirmed by ministry leadership.",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "marrieds-ministry",
+      "name": "Ministry Coordinator",
+      "role": "Coordinator",
+      "bio": "Name and photo to be confirmed by ministry leadership.",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "women-of-valor",
+      "name": "Ministry Coordinator",
+      "role": "Coordinator",
+      "bio": "Name and photo to be confirmed by ministry leadership.",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "praise-and-worship",
+      "name": "Ministry Coordinator",
+      "role": "Coordinator",
+      "bio": "Name and photo to be confirmed by ministry leadership.",
+      "sortOrder": 1
+    }
+  ],
+  "ministryEvents": [
+    {
+      "ministrySlug": "pastoral-ministry",
+      "title": "Ministry gathering (date to be confirmed)",
+      "startsAt": "2027-01-02T17:00:00+03:00",
+      "location": "Kawempe – Nakamilo",
+      "description": "Placeholder event for the ministry calendar. Admin should update the date and details.",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "youth-ministry",
+      "title": "Ministry gathering (date to be confirmed)",
+      "startsAt": "2027-01-02T17:00:00+03:00",
+      "location": "Kawempe – Nakamilo",
+      "description": "Placeholder event for the ministry calendar. Admin should update the date and details.",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "marrieds-ministry",
+      "title": "Ministry gathering (date to be confirmed)",
+      "startsAt": "2027-01-02T17:00:00+03:00",
+      "location": "Kawempe – Nakamilo",
+      "description": "Placeholder event for the ministry calendar. Admin should update the date and details.",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "women-of-valor",
+      "title": "Ministry gathering (date to be confirmed)",
+      "startsAt": "2027-01-02T17:00:00+03:00",
+      "location": "Kawempe – Nakamilo",
+      "description": "Placeholder event for the ministry calendar. Admin should update the date and details.",
+      "sortOrder": 1
+    },
+    {
+      "ministrySlug": "praise-and-worship",
+      "title": "Ministry gathering (date to be confirmed)",
+      "startsAt": "2027-01-02T17:00:00+03:00",
+      "location": "Kawempe – Nakamilo",
+      "description": "Placeholder event for the ministry calendar. Admin should update the date and details.",
+      "sortOrder": 1
+    }
+  ]
+}

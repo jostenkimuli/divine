@@ -1,0 +1,58 @@
+{
+  "permissions": [
+    "content:read",
+    "content:write",
+    "submissions:read",
+    "submissions:write",
+    "users:read",
+    "users:write",
+    "roles:read",
+    "roles:write",
+    "settings:read",
+    "settings:write",
+    "media:read",
+    "media:write",
+    "members:read",
+    "members:write",
+    "finance:read",
+    "finance:write",
+    "operations:read",
+    "operations:write",
+    "audit:read",
+    "sensitive:read"
+  ],
+  "roles": {
+    "super_admin": ["*"],
+    "admin": [
+      "content:read",
+      "content:write",
+      "submissions:read",
+      "submissions:write",
+      "users:read",
+      "users:write",
+      "roles:read",
+      "settings:read",
+      "settings:write",
+      "media:read",
+      "media:write",
+      "members:read",
+      "members:write",
+      "finance:read",
+      "finance:write",
+      "operations:read",
+      "operations:write",
+      "audit:read",
+      "sensitive:read"
+    ],
+    "editor": ["content:read", "content:write", "media:read", "media:write", "submissions:read"],
+    "pastor": [
+      "content:read",
+      "submissions:read",
+      "submissions:write",
+      "members:read",
+      "audit:read",
+      "sensitive:read"
+    ],
+    "viewer": ["content:read", "media:read"]
+  }
+}

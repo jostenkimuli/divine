@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-gold: #c69b37;
+  --color-gold-light: #e4cd8d;
+  --color-gold-pale: #fbf5e7;
+  --color-navy: #092d50;
+  --color-navy-light: #123d67;
+  --color-burgundy: #641b16;
+  --color-burgundy-dark: #4e1411;
+  --color-ivory: #f7f4ed;
+  --color-muted: #59636f;
+  --color-line: #dfd9cd;
+  --color-success: #1b6b3a;
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-inter);
+  --shadow-soft: 0 18px 55px rgba(9, 45, 80, 0.09);
+  --shadow-card: 0 12px 35px rgba(9, 45, 80, 0.08);
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 8rem;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #092d50;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #e4cd8d;
+  color: #092d50;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #c69b37;
+  outline-offset: 3px;
+}
+
+@layer utilities {
+  .container-page {
+    width: min(100% - 2.5rem, 80rem);
+    margin-inline: auto;
+  }
+
+  .section-pad {
+    padding-block: 4rem;
+  }
+
+  .section-pad-sm {
+    padding-block: 2.5rem;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+  }
+
+  .soft-grid {
+    background-image:
+      linear-gradient(rgba(9, 45, 80, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(9, 45, 80, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .arch-panel {
+    border-radius: 48% 48% 1rem 1rem / 30% 30% 1rem 1rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .container-page {
+    width: min(100% - 4rem, 80rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-block: 5.5rem;
+  }
+
+  .section-pad-sm {
+    padding-block: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
