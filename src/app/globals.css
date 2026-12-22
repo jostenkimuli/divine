@@ -20,6 +20,7 @@
 
 :root {
   color-scheme: light;
+  --site-header-height: 108px;
 }
 
 * {
@@ -97,6 +98,12 @@ select {
   .arch-panel {
     border-radius: 48% 48% 1rem 1rem / 30% 30% 1rem 1rem;
   }
+
+  .hero-viewport {
+    min-height: 0;
+    height: calc(100vh - var(--site-header-height, 108px));
+    height: calc(100svh - var(--site-header-height, 108px));
+  }
 }
 
 @media (min-width: 640px) {
@@ -106,6 +113,10 @@ select {
 }
 
 @media (min-width: 1024px) {
+  :root {
+    --site-header-height: 118px;
+  }
+
   .section-pad {
     padding-block: 5.5rem;
   }

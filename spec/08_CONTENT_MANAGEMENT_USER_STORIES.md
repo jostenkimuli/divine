@@ -39,8 +39,8 @@ All 58 resource keys registered in `src/lib/admin/resources.ts` appear below.
 | Service website | `service-schedules`, `service-pages`, `service-highlights`, `service-testimonies` | CM-026–CM-027 |
 | Teaching content | `events`, `sermons`, `sermon-tags`, `sermon-tag-links`, `devotionals`, `classes`, `groups` | CM-028–CM-031 |
 | Settings and media | `site-settings`, `media` | CM-032–CM-033 |
-| CMS structure | `content-blocks`, `content-items`, `media-links`, `navigation-groups`, `navigation-items` | CM-036–CM-039 |
-| Submissions | `contact-submissions`, `prayer-requests`, `newsletter-subscriptions`, `event-registrations`, `baptism-applications`, `dedication-applications`, `counselling-appointments`, `counselling-notes` | CM-040–CM-043 |
+| CMS structure | `content-blocks`, `content-items`, `media-links`, `navigation-groups`, `navigation-items` | CM-036–CM-040 |
+| Submissions | `contact-submissions`, `prayer-requests`, `newsletter-subscriptions`, `event-registrations`, `baptism-applications`, `dedication-applications`, `counselling-appointments`, `counselling-notes` | CM-041–CM-044 |
 | Access control | `users`, `roles`, `permissions`, `user-roles`, `role-permissions` | CM-050–CM-051 |
 | Members | `members`, `households`, `household-members`, `class-enrolments`, `group-memberships`, `volunteer-teams`, `volunteer-shifts`, `volunteer-assignments` | CM-052–CM-053 |
 | Finance | `funds`, `pledges`, `donations`, `payment-transactions`, `receipts`, `refunds` | CM-060 |
@@ -448,8 +448,9 @@ All 58 resource keys registered in `src/lib/admin/resources.ts` appear below.
 - **Given** the CMS editor, **when** I add, remove, reorder, archive or edit `home.hero-slides` items (kind/icon, text, links, images), **then** the carousel structure and content update without a rebuild.
 - **Given** a database is present, **when** all hero slides are archived/removed or a slide field is cleared, **then** the removed slide/field is absent and no seed fallback is reintroduced.
 - **Given** no database, **when** `/` renders, **then** the approved seeded hero carousel (fade transition, 4 default slides) is shown.
+- **Given** the live topbar and sticky navbar heights, **when** `/` first renders on desktop or mobile, **then** topbar + navbar + hero carousel equals `100vh`/`100svh`, the navbar stays sticky sitewide, controls remain visible in the first screen, and taller slides scroll internally while the CMS slide text, images and order remain unchanged.
 
-**Expected evidence:** `/`, `/admin/content-blocks` (`home.hero-carousel`), `/admin/content-items` (`home.hero-slides`), browser carousel controls.
+**Expected evidence:** `/`, `/admin/content-blocks` (`home.hero-carousel`), `/admin/content-items` (`home.hero-slides`), browser carousel controls, viewport height and sticky-header checks.
 
 ---
 

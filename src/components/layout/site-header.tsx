@@ -3,7 +3,7 @@
 import { Menu, Play, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BrandMark } from "@/components/ui/brand-mark";
 import { primaryNavigation, siteConfig, type NavItem } from "@/lib/site-config";
 
@@ -102,6 +102,29 @@ export function SiteHeader({
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
+  const topbarRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const updateHeaderHeight = () => {
+      const topbarHeight = topbarRef.current?.getBoundingClientRect().height ?? 0;
+      const navbarHeight = headerRef.current?.getBoundingClientRect().height ?? 0;
+      if (topbarHeight + navbarHeight > 0) {
+        root.style.setProperty("--site-header-height", `${Math.ceil(topbarHeight + navbarHeight)}px`);
+      }
+    };
+
+    updateHeaderHeight();
+    const observer = new ResizeObserver(updateHeaderHeight);
+    if (topbarRef.current) observer.observe(topbarRef.current);
+    if (headerRef.current) observer.observe(headerRef.current);
+    window.addEventListener("resize", updateHeaderHeight);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateHeaderHeight);
+    };
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -126,7 +149,7 @@ export function SiteHeader({
 
   return (
     <>
-      <div className="bg-navy text-white">
+      <div ref={topbarRef} className="bg-navy text-white">
         <div className="container-page flex min-h-9 items-center justify-center gap-2 py-2 text-center text-[11px] leading-4 font-medium tracking-wide sm:text-xs">
           <span className="hidden h-1.5 w-1.5 rounded-full bg-gold sm:block" aria-hidden="true" />
           <span>{banner.body}</span>
@@ -141,7 +164,7 @@ export function SiteHeader({
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 border-b border-line/80 bg-white/95 backdrop-blur-xl">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-line/80 bg-white/95 backdrop-blur-xl">
         <div className="container-page flex h-[72px] items-center justify-between gap-4 lg:h-[82px]">
           <BrandMark {...brand} />
 

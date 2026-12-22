@@ -96,7 +96,7 @@ function SlideImage({
 
 function PastorPlaceholder({ name }: { name: string }) {
   return (
-    <div className="relative flex aspect-[4/5] w-full items-end overflow-hidden rounded-xl border border-white/12 bg-gradient-to-b from-white/10 to-white/[0.03]">
+    <div className="relative flex aspect-square w-full items-end overflow-hidden rounded-xl border border-white/12 bg-gradient-to-b from-white/10 to-white/[0.03]">
       <div className="absolute inset-0 hero-grid opacity-40" aria-hidden="true" />
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-gold/15 to-transparent" aria-hidden="true" />
       <div className="relative flex w-full flex-col items-center p-5 text-center">
@@ -165,7 +165,7 @@ export function HeroCarousel({
     const pastorLabel = slide.value || "Pastor's photo";
 
     return (
-      <div className="container-page relative grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-24">
+      <div className="container-page relative grid h-full min-h-0 gap-6 py-6 sm:py-8 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-10">
         <div className="lg:col-span-7">
           <div className="mb-6 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-gold-light">
             {eyebrow ? (
@@ -220,13 +220,13 @@ export function HeroCarousel({
         </div>
 
         <div className="lg:col-span-5">
-          <div className="mx-auto w-full max-w-md space-y-4 lg:ml-auto">
+          <div className="mx-auto w-full max-w-sm space-y-3 lg:ml-auto">
             <div className="overflow-hidden rounded-xl border border-white/12 bg-white/5 p-2 shadow-soft">
               {slide.imageUrl ? (
                 <SlideImage
                   src={slide.imageUrl}
                   alt={pastorLabel}
-                  className="aspect-[4/5] w-full rounded-lg object-cover"
+                  className="aspect-square w-full rounded-lg object-cover"
                   priority
                 />
               ) : (
@@ -239,8 +239,8 @@ export function HeroCarousel({
               ) : null}
             </div>
 
-            <div className="rounded-2xl border border-white/12 bg-white/6 p-6 shadow-soft backdrop-blur-sm sm:p-8">
-              <div className="flex items-center justify-between gap-4 border-b border-white/12 pb-5">
+            <div className="rounded-2xl border border-white/12 bg-white/6 p-5 shadow-soft backdrop-blur-sm sm:p-6">
+              <div className="flex items-center justify-between gap-4 border-b border-white/12 pb-4">
                 <div>
                   {gathering.eyebrow ? (
                     <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-light">{gathering.eyebrow}</p>
@@ -253,7 +253,7 @@ export function HeroCarousel({
                   <Clock3 className="size-5" aria-hidden="true" />
                 </span>
               </div>
-              <div className="mt-6 space-y-4">
+              <div className="mt-4 space-y-3">
                 {gathering.summary ? (
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 grid size-8 place-items-center rounded-full bg-white/8 text-gold-light">
@@ -290,7 +290,7 @@ export function HeroCarousel({
               {gathering.primaryLabel && gathering.primaryHref ? (
                 <Link
                   href={gathering.primaryHref}
-                  className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-gold-light hover:text-white"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-gold-light hover:text-white"
                 >
                   {gathering.primaryLabel}
                   <ArrowRight className="size-4" aria-hidden="true" />
@@ -306,7 +306,7 @@ export function HeroCarousel({
   const renderHighlightsSlide = (slide: HeroCarouselSlide) => {
     const takeaways = splitLines(slide.body);
     return (
-      <div className="container-page relative grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-24">
+      <div className="container-page relative grid h-full min-h-0 gap-6 py-6 sm:py-8 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-10">
         <div className="lg:col-span-5">
           {slide.label ? (
             <p className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-gold-light">
@@ -369,7 +369,7 @@ export function HeroCarousel({
   const renderEventsSlide = (slide: HeroCarouselSlide) => {
     const items = upcomingEvents.slice(0, 3);
     return (
-      <div className="container-page relative grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-24">
+      <div className="container-page relative grid h-full min-h-0 gap-6 py-6 sm:py-8 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-10">
         <div className="lg:col-span-6">
           <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-white/5 shadow-soft">
             {slide.imageUrl ? (
@@ -446,7 +446,7 @@ export function HeroCarousel({
 
   const renderWorshipSlide = (slide: HeroCarouselSlide) => {
     return (
-      <div className="relative min-h-[34rem] sm:min-h-[38rem] lg:min-h-[44rem]">
+      <div className="relative h-full min-h-0">
         {slide.imageUrl ? (
           <SlideImage src={slide.imageUrl} alt={slide.title || "Worship experience"} className="absolute inset-0 h-full w-full object-cover" priority={false} />
         ) : (
@@ -457,7 +457,7 @@ export function HeroCarousel({
         )}
         <div className="absolute inset-0 bg-navy/55" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/30 to-navy/20" aria-hidden="true" />
-        <div className="container-page relative flex min-h-[34rem] items-end py-16 sm:min-h-[38rem] sm:py-20 lg:min-h-[44rem] lg:py-24">
+        <div className="container-page relative flex h-full min-h-0 items-end py-6 sm:py-8 lg:py-10">
           <div className="max-w-3xl">
             {slide.label ? (
               <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-black/15 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-gold-light backdrop-blur-sm">
@@ -488,7 +488,7 @@ export function HeroCarousel({
   const renderGenericSlide = (slide: HeroCarouselSlide) => {
     const lines = splitLines(slide.body);
     return (
-      <div className="container-page relative grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-24">
+      <div className="container-page relative grid h-full min-h-0 gap-6 py-6 sm:py-8 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-10">
         <div className={slide.imageUrl ? "lg:col-span-6" : "lg:col-span-8"}>
           {slide.label ? <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">{slide.label}</p> : null}
           {slide.title ? <h2 className="mt-4 font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">{slide.title}</h2> : null}
@@ -529,40 +529,52 @@ export function HeroCarousel({
   if (!safeSlides.length) return null;
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy text-white" aria-label="Homepage highlights" data-testid="hero-carousel">
+    <section
+      className="hero-viewport relative isolate flex flex-col overflow-hidden bg-navy text-white"
+      aria-label="Homepage highlights"
+      data-testid="hero-carousel"
+    >
       <div className="hero-grid absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="absolute -left-32 top-40 size-96 rounded-full bg-navy-light/45 blur-3xl" aria-hidden="true" />
       <div className="absolute -right-24 -top-28 size-[30rem] rounded-full border border-gold/10" aria-hidden="true" />
       <div className="absolute -right-4 -top-12 size-80 rounded-full border border-gold/10" aria-hidden="true" />
 
-      <div className="relative">
+      <div className="relative min-h-0 flex-1">
         {isSlide ? (
-          <div className="overflow-hidden">
+          <div className="h-full overflow-hidden">
             <div
-              className="flex transition-transform duration-700 ease-out motion-reduce:transition-none"
+              className="flex h-full transition-transform duration-700 ease-out motion-reduce:transition-none"
               style={{ transform: `translateX(-${active * 100}%)` }}
               aria-live="off"
             >
               {safeSlides.map((slide, index) => (
                 <div
                   key={slide.id}
-                  className="min-w-0 shrink-0 basis-full"
+                  className="h-full min-w-0 shrink-0 basis-full overflow-y-auto"
                   aria-hidden={index === active ? undefined : true}
+                  role="region"
+                  aria-label={slide.label || `Slide ${index + 1}`}
+                  tabIndex={index === active ? 0 : -1}
                 >
-                  <div className={index === active ? "" : "pointer-events-none"}>{renderSlide(slide)}</div>
+                  <div className={index === active ? "min-h-full" : "pointer-events-none min-h-full"}>{renderSlide(slide)}</div>
                 </div>
               ))}
             </div>
           </div>
         ) : (
-          <div className="relative">
+          <div className="relative h-full">
             {safeSlides.map((slide, index) => (
               <div
                 key={slide.id}
                 className={`transition-opacity duration-700 ease-out motion-reduce:transition-none ${
-                  index === active ? "relative opacity-100" : "pointer-events-none absolute inset-0 opacity-0"
+                  index === active
+                    ? "relative h-full overflow-y-auto opacity-100"
+                    : "pointer-events-none absolute inset-0 overflow-y-auto opacity-0"
                 }`}
                 aria-hidden={index === active ? undefined : true}
+                role="region"
+                aria-label={slide.label || `Slide ${index + 1}`}
+                tabIndex={index === active ? 0 : -1}
               >
                 {renderSlide(slide)}
               </div>
@@ -572,7 +584,7 @@ export function HeroCarousel({
       </div>
 
       {safeSlides.length > 1 ? (
-        <div className="container-page relative z-10 -mt-2 pb-8 sm:pb-10">
+        <div className="container-page relative z-10 shrink-0 -mt-2 pb-6 sm:pb-8">
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-navy/40 px-4 py-3 backdrop-blur-sm">
             <div className="flex items-center gap-2">
               <button
