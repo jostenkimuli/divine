@@ -448,9 +448,10 @@ All 58 resource keys registered in `src/lib/admin/resources.ts` appear below.
 - **Given** the CMS editor, **when** I add, remove, reorder, archive or edit `home.hero-slides` items (kind/icon, text, links, images), **then** the carousel structure and content update without a rebuild.
 - **Given** a database is present, **when** all hero slides are archived/removed or a slide field is cleared, **then** the removed slide/field is absent and no seed fallback is reintroduced.
 - **Given** no database, **when** `/` renders, **then** the approved seeded hero carousel (fade transition, 4 default slides) is shown.
-- **Given** the live topbar and sticky navbar heights, **when** `/` first renders on desktop or mobile, **then** topbar + navbar + hero carousel equals `100vh`/`100svh`, the navbar stays sticky sitewide, controls remain visible in the first screen, and taller slides scroll internally while the CMS slide text, images and order remain unchanged.
+- **Given** the live topbar and sticky navbar heights, **when** `/` first renders on desktop or mobile, **then** topbar + navbar + hero carousel equals `100vh`/`100svh`, the navbar stays sticky sitewide, controls remain visible in the first screen, and no slide has internal scrolling.
+- **Given** any slide's content is taller than the available carousel stage, **when** the slide renders, **then** its dimensions are compacted and uniformly scaled to fit within the stage without clipping or horizontal overflow, while the CMS slide text, images and order remain unchanged.
 
-**Expected evidence:** `/`, `/admin/content-blocks` (`home.hero-carousel`), `/admin/content-items` (`home.hero-slides`), browser carousel controls, viewport height and sticky-header checks.
+**Expected evidence:** `/`, `/admin/content-blocks` (`home.hero-carousel`), `/admin/content-items` (`home.hero-slides`), browser carousel controls, viewport height, no internal slide scrolling and sticky-header checks.
 
 ---
 
