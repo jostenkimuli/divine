@@ -3,18 +3,15 @@ import {
   ArrowRight,
   BookOpen,
   CalendarDays,
-  ChevronRight,
-  Clock3,
   HeartHandshake,
   Mail,
   MapPin,
   Phone,
-  Play,
-  Sparkles,
   Video,
 } from "lucide-react";
 import Link from "next/link";
 import { PrayerForm } from "@/components/forms/prayer-form";
+import { HeroCarousel, type HeroCarouselSlide } from "@/components/home/hero-carousel";
 import { MinistriesGrid } from "@/components/home/ministries-grid";
 import { ServiceSchedule } from "@/components/home/service-schedule";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -27,6 +24,7 @@ import {
   getCmsLabels,
   getPublishedMinistryPages,
   getSiteProfile,
+  getUpcomingEvents,
 } from "@/lib/public-content";
 
 export const dynamic = "force-dynamic";
@@ -66,6 +64,9 @@ export default async function HomePage() {
     labels,
     contactLabels,
     prayerLabels,
+    heroCarousel,
+    heroSlides,
+    upcomingEvents,
   ] = await Promise.all([
     getCmsContent("home.hero"),
     getCmsContent("home.hero-gathering"),
@@ -91,7 +92,30 @@ export default async function HomePage() {
     getCmsLabels("layout.labels", cmsLabelFallbacks["layout.labels"]),
     getCmsLabels("contact.form", cmsLabelFallbacks["contact.form"]),
     getCmsLabels("prayer.form", cmsLabelFallbacks["prayer.form"]),
+    getCmsContent("home.hero-carousel"),
+    getCmsItems("home.hero-slides"),
+    getUpcomingEvents(3),
   ]);
+
+  const carouselSlides: HeroCarouselSlide[] = heroSlides.map((slide) => ({
+    id: slide.id,
+    kind: (slide.icon || "generic").toLowerCase(),
+    label: slide.label,
+    title: slide.title,
+    body: slide.body,
+    value: slide.value,
+    href: slide.href,
+    imageUrl: slide.imageUrl,
+  }));
+  const carouselTransition = heroCarousel.summary.trim().toLowerCase() === "slide" ? "slide" : "fade";
+  const carouselInterval = Number.parseInt(heroCarousel.body, 10);
+  const carouselEvents = upcomingEvents.map((event) => ({
+    id: event.id,
+    title: event.title,
+    date: event.startsAt.toLocaleDateString("en-UG", { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+    location: event.venue || event.address || null,
+    href: `/events/${event.slug}`,
+  }));
 
   const ministries = ministryPages.map((ministry) => ({
     slug: ministry.slug,
@@ -103,102 +127,37 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-navy text-white">
-        <div className="hero-grid absolute inset-0 opacity-60" aria-hidden="true" />
-        <div className="absolute -left-32 top-40 size-96 rounded-full bg-navy-light/45 blur-3xl" aria-hidden="true" />
-        <div className="absolute -right-24 -top-28 size-[30rem] rounded-full border border-gold/10" aria-hidden="true" />
-        <div className="absolute -right-4 -top-12 size-80 rounded-full border border-gold/10" aria-hidden="true" />
-
-        <div className="container-page relative grid gap-14 py-16 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-24">
-          <div className="lg:col-span-7">
-            <div className="mb-6 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-gold-light">
-              {hero.eyebrow ? (
-                <span className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-white/5 px-3 py-1.5">
-                  <Sparkles className="size-3.5" aria-hidden="true" />
-                  {hero.eyebrow}
-                </span>
-              ) : null}
-              {labels.allAreWelcome ? <span className="text-white/55">{labels.allAreWelcome}</span> : null}
-            </div>
-            {hero.title ? (
-              <h1 className="font-display text-[2.65rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance sm:text-6xl lg:text-[4.45rem]">
-                {hero.title}
-              </h1>
-            ) : null}
-            {hero.body ? (
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-pretty text-white/72 sm:text-xl sm:leading-9">
-                {hero.body}
-              </p>
-            ) : null}
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              {hero.primaryLabel && hero.primaryHref ? (
-                <ButtonLink href={hero.primaryHref} variant="gold">
-                  {hero.primaryLabel}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </ButtonLink>
-              ) : null}
-              {hero.secondaryLabel && hero.secondaryHref ? (
-                <ButtonLink href={hero.secondaryHref} variant="outlineLight">
-                  <Play className="size-4 fill-current" aria-hidden="true" />
-                  {hero.secondaryLabel}
-                </ButtonLink>
-              ) : null}
-            </div>
-            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-xs text-white/60">
-              {hero.summary ? (
-                <span className="inline-flex items-center gap-2">
-                  <Clock3 className="size-4 text-gold" aria-hidden="true" />
-                  {hero.summary}
-                </span>
-              ) : null}
-              {profile.location.city ? (
-                <span className="inline-flex items-center gap-2">
-                  <MapPin className="size-4 text-gold" aria-hidden="true" />
-                  {profile.location.city}
-                </span>
-              ) : null}
-            </div>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-            <div className="arch-panel relative aspect-[4/4.7] overflow-hidden border border-gold/25 bg-gradient-to-b from-white/12 to-white/[0.025] p-6 shadow-[0_30px_80px_rgba(0,0,0,0.25)] sm:p-8">
-              <div className="absolute inset-0 soft-grid opacity-30" aria-hidden="true" />
-              <div className="absolute top-8 left-1/2 -translate-x-1/2 text-gold" aria-hidden="true">
-                <span className="mx-auto block h-14 w-1.5 rounded-full bg-gold" />
-                <span className="mx-auto -mt-1 block h-1.5 w-10 rounded-full bg-gold" />
-              </div>
-              <div className="absolute inset-x-6 bottom-6 rounded-xl border border-white/15 bg-navy/75 p-5 shadow-xl backdrop-blur-md sm:inset-x-8 sm:bottom-8 sm:p-6">
-                {gathering.eyebrow ? (
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-light">{gathering.eyebrow}</p>
-                ) : null}
-                {gathering.title ? (
-                  <h2 className="mt-3 font-display text-2xl font-semibold text-white">{gathering.title}</h2>
-                ) : null}
-                {heroServices.length ? (
-                  <div className="mt-5 grid grid-cols-3 gap-2">
-                    {heroServices.map((service) => (
-                      <div key={service.id} className="rounded-lg border border-white/12 bg-white/5 px-2 py-3 text-center">
-                        <p className="text-xs font-bold text-white">{service.title}</p>
-                        <p className="mt-1 text-[9px] uppercase tracking-wider text-white/50">{service.label}</p>
-                      </div>
-                    ))}
-                  </div>
-                ) : null}
-                {gathering.primaryLabel && gathering.primaryHref ? (
-                  <Link
-                    href={gathering.primaryHref}
-                    className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-gold-light transition-colors hover:text-white"
-                  >
-                    {gathering.primaryLabel}
-                    <ChevronRight className="size-3.5" aria-hidden="true" />
-                  </Link>
-                ) : null}
-              </div>
-            </div>
-            <div className="absolute -right-3 -bottom-3 size-28 rounded-full border border-gold/20 sm:-right-5" aria-hidden="true" />
-          </div>
-        </div>
-      </section>
+      <HeroCarousel
+        slides={carouselSlides}
+        transition={carouselTransition}
+        intervalSeconds={Number.isFinite(carouselInterval) && carouselInterval > 0 ? carouselInterval : 7}
+        hero={{
+          eyebrow: hero.eyebrow,
+          title: hero.title,
+          body: hero.body,
+          summary: hero.summary,
+          location: profile.location.city,
+          primaryLabel: hero.primaryLabel,
+          primaryHref: hero.primaryHref,
+          secondaryLabel: hero.secondaryLabel,
+          secondaryHref: hero.secondaryHref,
+        }}
+        gathering={{
+          eyebrow: gathering.eyebrow,
+          title: gathering.title,
+          body: gathering.body,
+          summary: gathering.summary,
+          primaryLabel: gathering.primaryLabel,
+          primaryHref: gathering.primaryHref,
+        }}
+        heroServices={heroServices.map((service) => ({
+          id: service.id,
+          title: service.title,
+          label: service.label,
+        }))}
+        labels={labels}
+        upcomingEvents={carouselEvents}
+      />
 
       <section className="section-pad bg-ivory" aria-label={servicesBlock.title || undefined}>
         <div className="container-page">

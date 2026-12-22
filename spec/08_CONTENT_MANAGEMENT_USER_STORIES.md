@@ -434,11 +434,28 @@ All 58 resource keys registered in `src/lib/admin/resources.ts` appear below.
 
 **Expected evidence:** header and footer on desktop/mobile, `/ministries`, `/services`, `navigation-groups`, `navigation-items`.
 
+### CM-040 — Editor manages the Home hero carousel
+
+**As a** content editor, **I want** the Home hero carousel managed in the CMS, **so that** featured messages, highlights, events and worship imagery can be updated without a rebuild.
+
+- **Given** the published `home.hero-carousel` content block, **when** I set `summary` to `fade` or `slide`, **then** the Home hero uses that transition style (fade in/out or slide left/right) on refresh.
+- **Given** the `home.hero-carousel` block, **when** I set `body` to a number of seconds, **then** the carousel auto-scroll interval changes accordingly.
+- **Given** published `content-items` with `contentKey` `home.hero-slides`, **when** I open `/`, **then** slides render in `sortOrder` and auto-scroll with a Pause/Play control and manual previous/next controls.
+- **Given** the default hero slide (`icon` = `hero`), **when** it renders, **then** it shows the existing hero content and a pastor image placeholder on the right above the "Your next gathering" section; updating the slide image shows the pastor image.
+- **Given** a highlights slide (`icon` = `highlights`), **when** it renders, **then** it shows the configured picture and main takeaways (line-separated body text).
+- **Given** an events slide (`icon` = `events`), **when** it renders, **then** it shows the configured poster/welcoming image, invitation copy, and upcoming event adverts/details.
+- **Given** a worship slide (`icon` = `worship`), **when** it renders, **then** it shows a large image with overlaying worship text.
+- **Given** the CMS editor, **when** I add, remove, reorder, archive or edit `home.hero-slides` items (kind/icon, text, links, images), **then** the carousel structure and content update without a rebuild.
+- **Given** a database is present, **when** all hero slides are archived/removed or a slide field is cleared, **then** the removed slide/field is absent and no seed fallback is reintroduced.
+- **Given** no database, **when** `/` renders, **then** the approved seeded hero carousel (fade transition, 4 default slides) is shown.
+
+**Expected evidence:** `/`, `/admin/content-blocks` (`home.hero-carousel`), `/admin/content-items` (`home.hero-slides`), browser carousel controls.
+
 ---
 
 ## 5. Submission content stories
 
-### CM-040 — Contact submissions are stored safely
+### CM-041 — Contact submissions are stored safely
 
 **As a** pastor, **I want** contact messages stored as reviewable submissions, **so that** follow-up is possible without exposing private data.
 
@@ -450,7 +467,7 @@ All 58 resource keys registered in `src/lib/admin/resources.ts` appear below.
 
 **Expected evidence:** contact form, API response, `contact-submissions`, rate-limit state.
 
-### CM-041 — Prayer requests are stored confidentially
+### CM-042 — Prayer requests are stored confidentially
 
 **As a** pastor, **I want** prayer requests stored with consent and confidentiality, **so that** sensitive care needs are handled carefully.
 
@@ -463,7 +480,7 @@ All 58 resource keys registered in `src/lib/admin/resources.ts` appear below.
 
 **Expected evidence:** prayer form, API response, `prayer-requests`.
 
-### CM-042 — Newsletter subscriptions and unsubscriptions are manageable
+### CM-043 — Newsletter subscriptions and unsubscriptions are manageable
 
 **As a** communications editor, **I want** newsletter subscriptions stored and unsubscribe links honoured, **so that** consent records stay accurate.
 
@@ -476,7 +493,7 @@ All 58 resource keys registered in `src/lib/admin/resources.ts` appear below.
 
 **Expected evidence:** newsletter form, subscribe/unsubscribe APIs, `newsletter-subscriptions`.
 
-### CM-043 — Other submissions are stored and redacted
+### CM-044 — Other submissions are stored and redacted
 
 **As a** ministry administrator, **I want** registrations, applications and counselling records stored in dedicated resources, **so that** each workflow can be reviewed with the right permissions.
 
