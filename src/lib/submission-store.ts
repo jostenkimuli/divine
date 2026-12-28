@@ -3,6 +3,7 @@ import { and, eq } from "drizzle-orm";
 import { getOptionalDatabase } from "@/db";
 import {
   contactSubmissions,
+  eventRegistrations,
   newsletterSubscriptions,
   prayerRequests,
 } from "@/db/schema";
@@ -126,6 +127,46 @@ export async function saveNewsletterSubscription(payload: NewsletterSubscription
     payload,
   });
   return { id, unsubscribeToken };
+}
+
+export type EventRegistrationPayload = {
+  eventId: string;
+  name: string;
+  email?: string | null;
+  phone?: string | null;
+  whatsappNumber?: string | null;
+  placeOfResidence?: string | null;
+  customAnswers?: Record<string, string | boolean>;
+};
+
+export async function saveEventRegistration(payload: EventRegistrationPayload) {
+  const database = requireProductionDatabase(await getOptionalDatabase());
+
+  if (database) {
+    const [row] = await database
+      .insert(eventRegistrations)
+      .values({
+        eventId: payload.eventId,
+        name: payload.name,
+        email: payload.email?.toLowerCase() || null,
+        phone: encryptOptional(payload.phone ?? null),
+        whatsappNumber: encryptOptional(payload.whatsappNumber ?? null),
+        placeOfResidence: encryptOptional(payload.placeOfResidence ?? null),
+        customAnswers: payload.customAnswers ?? {},
+        status: "registered",
+      })
+      .returning({ id: eventRegistrations.id });
+
+    return row.id;
+  }
+
+  const id = randomUUID();
+  store.set(`event-registration:${id}`, {
+    id,
+    receivedAt: new Date().toISOString(),
+    payload,
+  });
+  return id;
 }
 
 export async function unsubscribeNewsletter(token: string) {

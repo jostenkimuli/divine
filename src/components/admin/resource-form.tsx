@@ -4,6 +4,7 @@ import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { REDACTED } from "@/lib/admin/constants";
+import { RegistrationFieldsBuilder } from "@/components/admin/registration-fields-builder";
 
 export type ResourceFormField = {
   key: string;
@@ -112,12 +113,16 @@ export function ResourceForm({
 
   return (
     <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
-      {fields.map((field) => (
+      {fields.map((field) => {
+        const isRegistrationBuilder = resourceKey === "events" && field.key === "registrationFields";
+        return (
         <div key={field.key} className={field.sqlType.includes("json") ? "sm:col-span-2" : undefined}>
-          <label htmlFor={`field-${field.key}`} className="text-sm font-semibold text-navy">
-            {field.label}
-            {field.required && !field.hasDefault ? <span className="ml-1 text-burgundy">*</span> : null}
-          </label>
+          {!isRegistrationBuilder ? (
+            <label htmlFor={`field-${field.key}`} className="text-sm font-semibold text-navy">
+              {field.label}
+              {field.required && !field.hasDefault ? <span className="ml-1 text-burgundy">*</span> : null}
+            </label>
+          ) : null}
 
           {field.options ? (
             <select
@@ -142,17 +147,26 @@ export function ResourceForm({
               className="mt-2 size-5 rounded border-line accent-burgundy"
             />
           ) : field.sqlType.includes("json") ? (
-            <textarea
-              id={`field-${field.key}`}
-              name={field.key}
-              rows={5}
-              defaultValue={
-                initial?.[field.key] && initial[field.key] !== REDACTED
-                  ? JSON.stringify(initial[field.key], null, 2)
-                  : ""
-              }
-              className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 font-mono text-sm"
-            />
+            resourceKey === "events" && field.key === "registrationFields" ? (
+              <div className="mt-1.5">
+                <RegistrationFieldsBuilder
+                  name={field.key}
+                  initial={initial?.[field.key] && initial[field.key] !== REDACTED ? initial[field.key] : []}
+                />
+              </div>
+            ) : (
+              <textarea
+                id={`field-${field.key}`}
+                name={field.key}
+                rows={5}
+                defaultValue={
+                  initial?.[field.key] && initial[field.key] !== REDACTED
+                    ? JSON.stringify(initial[field.key], null, 2)
+                    : ""
+                }
+                className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 font-mono text-sm"
+              />
+            )
           ) : (
             <input
               id={`field-${field.key}`}
@@ -169,7 +183,8 @@ export function ResourceForm({
             <p className="mt-1 text-xs text-muted">Leave blank to keep the existing protected value.</p>
           ) : null}
         </div>
-      ))}
+        );
+      })}
 
       {error ? (
         <p role="alert" className="sm:col-span-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">

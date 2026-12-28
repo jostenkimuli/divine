@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, MapPin } from "lucide-react";
+import { ArrowLeft, CalendarDays, Download, MapPin, QrCode } from "lucide-react";
+import { EventRegistrationForm } from "@/components/forms/event-registration-form";
 import { PageHero } from "@/components/ui/page-hero";
 import { formatEventDate } from "@/lib/format";
+import { resolveMediaImage } from "@/lib/media";
 import { getEventBySlug } from "@/lib/public-content";
+import { normalizeRegistrationFields } from "@/lib/validation";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -25,6 +28,13 @@ export default async function EventDetailPage({ params }: PageProps) {
   const event = await getEventBySlug(slug);
   if (!event) notFound();
 
+  const posterUrl = resolveMediaImage(null, event.imageKey);
+  const customFields = normalizeRegistrationFields((event as Record<string, unknown>).registrationFields);
+  const qrPath = `/api/public/events/${encodeURIComponent(event.slug)}/qr`;
+  const registrationUrl = `/events/${event.slug}#register`;
+  const hasRegistration = event.registrationMode === "internal";
+  const hasExternalRegistration = event.registrationMode === "external" && Boolean(event.registrationUrl);
+
   return (
     <>
       <PageHero
@@ -34,7 +44,7 @@ export default async function EventDetailPage({ params }: PageProps) {
       />
 
       <section className="section-pad bg-white">
-        <div className="container-page max-w-4xl">
+        <div className="container-page">
           <Link
             href="/events"
             className="inline-flex items-center gap-2 text-sm font-bold text-burgundy hover:underline"
@@ -43,33 +53,95 @@ export default async function EventDetailPage({ params }: PageProps) {
             All events
           </Link>
 
-          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 rounded-xl border border-line bg-ivory p-6 text-sm">
-            <p className="flex items-center gap-2 font-semibold text-navy">
-              <CalendarDays className="size-5 text-gold" aria-hidden="true" />
-              {formatEventDate(event.startsAt, event.endsAt)}
-            </p>
-            {event.venue ? (
-              <p className="flex items-center gap-2 font-semibold text-navy">
-                <MapPin className="size-5 text-gold" aria-hidden="true" />
-                {event.venue}
-              </p>
-            ) : null}
-          </div>
+          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-line bg-ivory shadow-card">
+                {posterUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={posterUrl}
+                    alt={event.title}
+                    className="aspect-[4/5] w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex aspect-[4/5] items-center justify-center bg-gradient-to-br from-navy via-navy-light to-burgundy-dark p-8 text-center">
+                    <div>
+                      <CalendarDays className="mx-auto size-10 text-gold-light" aria-hidden="true" />
+                      <p className="mt-4 font-display text-2xl font-semibold text-white">{event.title}</p>
+                      <p className="mt-2 text-sm text-white/70">Event poster can be added from the CMS.</p>
+                    </div>
+                  </div>
+                )}
+              </div>
 
-          <div className="mt-8 whitespace-pre-wrap text-base leading-8 text-navy/85">
-            {event.description}
-          </div>
+              <div className="mt-5 rounded-xl border border-line bg-ivory p-5">
+                <p className="flex items-start gap-2 text-sm font-semibold text-navy">
+                  <CalendarDays className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span>{formatEventDate(event.startsAt, event.endsAt)}</span>
+                </p>
+                {event.venue ? (
+                  <p className="mt-3 flex items-start gap-2 text-sm font-semibold text-navy">
+                    <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                    <span>{event.venue}</span>
+                  </p>
+                ) : null}
+                {event.address ? <p className="mt-2 pl-6 text-sm leading-6 text-muted">{event.address}</p> : null}
+              </div>
 
-          {event.registrationMode === "external" && event.registrationUrl ? (
-            <a
-              href={event.registrationUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-              className="mt-8 inline-flex rounded-lg bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-navy-light"
-            >
-              Register for this event
-            </a>
-          ) : null}
+              <div className="mt-5 rounded-xl border border-line bg-white p-5 shadow-card">
+                <div className="flex items-start gap-4">
+                  <div className="rounded-lg border border-line bg-white p-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={qrPath} alt={`QR code for ${event.title} registration`} width={132} height={132} className="size-[132px]" loading="lazy" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-burgundy">
+                      <QrCode className="size-3.5" aria-hidden="true" />
+                      Scan to register
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-muted">Scan this QR code to open this event page on a phone and register attendance.</p>
+                    <p className="mt-2 break-all text-xs text-muted">{registrationUrl}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <a href={`${qrPath}?download=1&format=png`} className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-xs font-bold text-navy hover:bg-gold-pale">
+                        <Download className="size-3.5" aria-hidden="true" /> PNG
+                      </a>
+                      <a href={`${qrPath}?download=1&format=svg`} className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-xs font-bold text-navy hover:bg-gold-pale">
+                        <Download className="size-3.5" aria-hidden="true" /> SVG
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7" id="register">
+              <div className="rounded-xl border border-line bg-ivory p-6 sm:p-7">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-burgundy">About this event</p>
+                <div className="mt-4 whitespace-pre-wrap text-base leading-8 text-navy/85">{event.description}</div>
+                {hasExternalRegistration ? (
+                  <a
+                    href={event.registrationUrl!}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    className="mt-6 inline-flex rounded-lg bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-navy-light"
+                  >
+                    Register for this event
+                  </a>
+                ) : null}
+              </div>
+
+              {hasRegistration ? (
+                <div className="mt-6">
+                  <EventRegistrationForm slug={event.slug} eventTitle={event.title} customFields={customFields} />
+                </div>
+              ) : event.registrationMode === "none" ? (
+                <div className="mt-6 rounded-xl border border-line bg-white p-6 shadow-card">
+                  <p className="text-sm font-semibold text-navy">Registration</p>
+                  <p className="mt-2 text-sm leading-6 text-muted">Online registration is not required for this event. Please contact the ministry office for any questions.</p>
+                </div>
+              ) : null}
+            </div>
+          </div>
         </div>
       </section>
     </>

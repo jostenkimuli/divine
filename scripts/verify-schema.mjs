@@ -16,6 +16,7 @@ for (const filename of [
   "drizzle/0004_ministry_pages.sql",
   "drizzle/0005_testimony_media.sql",
   "drizzle/0006_cms_content.sql",
+  "drizzle/0007_event_registration_form.sql",
 ]) {
   await client.exec(processSql(await readFile(filename, "utf8")));
 }

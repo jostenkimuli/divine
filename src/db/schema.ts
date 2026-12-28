@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import {
   boolean,
   date,
@@ -276,6 +277,7 @@ export const events = pgTable(
     registrationMode: registrationMode("registration_mode").notNull().default("none"),
     registrationUrl: text("registration_url"),
     capacity: integer("capacity"),
+    registrationFields: jsonb("registration_fields").notNull().default([]),
     status: contentStatus("status").notNull().default("draft"),
     imageKey: text("image_key"),
     createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
@@ -662,12 +664,20 @@ export const eventRegistrations = pgTable(
       .references(() => events.id, { onDelete: "cascade" }),
     memberId: uuid("member_id").references(() => members.id, { onDelete: "set null" }),
     name: text("name").notNull(),
-    email: text("email").notNull(),
+    email: text("email"),
     phone: text("phone"),
+    whatsappNumber: text("whatsapp_number"),
+    placeOfResidence: text("place_of_residence"),
+    customAnswers: jsonb("custom_answers").notNull().default({}),
     status: text("status").notNull().default("registered"),
     ...timestamps,
   },
-  (table) => [uniqueIndex("event_registrations_event_email_uidx").on(table.eventId, table.email)],
+  (table) => [
+    uniqueIndex("event_registrations_event_email_uidx")
+      .on(table.eventId, table.email)
+      .where(sql`email IS NOT NULL AND btrim(email) <> ''`),
+    index("event_registrations_event_idx").on(table.eventId, table.createdAt),
+  ],
 );
 
 export const volunteerTeams = pgTable(

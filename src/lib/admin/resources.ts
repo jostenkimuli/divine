@@ -190,7 +190,7 @@ export const resources: Record<string, ResourceDefinition> = {
     label: "Event registrations",
     read: "submissions:read",
     write: "submissions:write",
-    sensitive: ["phone"],
+    sensitive: ["email", "phone", "whatsapp_number", "place_of_residence", "custom_answers"],
   },
   "baptism-applications": {
     table: schema.baptismApplications,

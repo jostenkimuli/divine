@@ -7,6 +7,7 @@ import { formFieldsFor } from "@/lib/admin/form-fields";
 import { requirePageWrite } from "@/lib/admin/page-auth";
 import { getRecord } from "@/lib/admin/records";
 import { hasPermission } from "@/lib/auth/permissions";
+import { EventQrPanel } from "@/components/admin/event-qr-panel";
 
 export default async function AdminEditRecordPage({
   params,
@@ -37,6 +38,13 @@ export default async function AdminEditRecordPage({
         <ArrowLeft className="size-4" aria-hidden="true" />
         Back to {resource.label}
       </Link>
+
+      {resourceKey === "events" ? (
+        <EventQrPanel
+          slug={typeof record.slug === "string" ? record.slug : ""}
+          title={typeof record.title === "string" ? record.title : "Event"}
+        />
+      ) : null}
 
       <section className="rounded-xl border border-line bg-white p-7 shadow-card sm:p-9">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Edit record</p>
