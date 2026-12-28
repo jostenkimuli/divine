@@ -28,7 +28,7 @@ The public design uses `homepagesample.html` as a visual reference only. No Grac
 
 ### Data and security
 
-- Drizzle ORM schema with 61 tables, a foundation migration and six tracked migrations
+- Drizzle ORM schema with 61 tables, a foundation migration and seven tracked migrations
 - PostgreSQL in production; PGlite fallback for local development
 - Scrypt password hashes, SHA-256-hashed session tokens and HTTP-only `lax` cookies
 - RBAC roles and permissions loaded from `src/lib/permissions.json`
@@ -82,6 +82,7 @@ Copy `.env.example` to `.env.local` and replace every placeholder before exposin
 | `AUTH_SECRET` | Development encryption fallback/local tooling secret |
 | `PASSWORD_RESET_WEBHOOK_URL` | Required in production; receives `{ email, token, url }` as JSON |
 | `MEDIA_DRIVER` | `local` for development or `s3` for object storage |
+| `MEDIA_ROOT` | Optional directory for local media storage (defaults to `.data/uploads`) |
 | `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `S3_FORCE_PATH_STYLE`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | S3-compatible media configuration |
 
 Keep `ENCRYPTION_KEY` stable: changing it makes existing encrypted records unreadable. Store backups and keys separately.
@@ -162,6 +163,7 @@ Forms POST to:
 - `/api/public/prayer-requests`
 - `/api/public/newsletter/subscribe`
 - `/api/public/newsletter/unsubscribe`
+- `/api/public/events/[slug]/register` (event attendance registration with built-in and per-event custom fields)
 
 Submissions are validated server-side, protected by a `website` honeypot checked before Zod parsing, rate limited, and stored in PostgreSQL with sensitive values encrypted.
 
@@ -170,6 +172,7 @@ Read APIs:
 - `/api/public/site-settings`
 - `/api/public/ministries`
 - `/api/public/events`
+- `/api/public/events/[slug]/qr` (SVG/PNG registration QR code for an event)
 - `/api/public/sermons`
 - `/api/public/devotionals`
 - `/api/health`
@@ -178,11 +181,13 @@ Read APIs:
 
 Administrators upload through `/admin/media` or `POST /api/admin/media/upload` using `multipart/form-data` with `file` and `visibility` (`public` or `private`). Allowed types, a 10 MB size limit, MIME checks, checksums and safe filenames are enforced server-side.
 
-Files are served by `/api/media/[...key]`. Private objects require `media:read`. In development, files are written to `.data/uploads`; in production, configure S3-compatible storage and mount a durable volume if you keep local storage.
+Files are served by `/api/media/[...key]`. Private objects require `media:read`. In development, files are written to `.data/uploads`; set `MEDIA_ROOT` in production to keep local uploads on a durable volume outside the release directory, or configure S3-compatible storage.
 
 ## Deployment
 
-The repository includes a containerized VPS path sized for a small 4 GB RAM server:
+For a VPS running **CloudPanel**, follow [`deploy/cloudpanel.md`](deploy/cloudpanel.md). It uses a CloudPanel Node.js site (Nginx reverse proxy + Let's Encrypt) with PostgreSQL installed on the VPS and PM2 supervising the Next.js server. CloudPanel v2 does not manage PostgreSQL databases, so the guide covers manual PostgreSQL setup and backups. Helper scripts live in `deploy/cloudpanel/`.
+
+A containerized VPS path sized for a small 4 GB RAM server is also included:
 
 - `Dockerfile` — multi-stage build using Next.js `standalone` output
 - `docker-compose.yml` — PostgreSQL, one-time migrate/seed service, app service, health checks and persistent volumes
@@ -219,8 +224,8 @@ Content-management acceptance tests are documented in [`spec/08_CONTENT_MANAGEME
 - `src/components/` — shared UI and forms
 - `src/db/` — schema, migrations-aware client and seed logic
 - `src/lib/` — configuration, CMS seeds and public read helpers, validation, auth, permissions, admin engine, media and audit helpers
-- `drizzle/` — tracked SQL migrations (`0000` foundation plus `0001`–`0006`)
+- `drizzle/` — tracked SQL migrations (`0000` foundation plus `0001`–`0007`)
 - `scripts/` — migration, seed, verification, backup and restore tooling
 - `tests/` — unit and schema tests
 - `spec/` — product, architecture, security, operations and content-management acceptance documentation
-- `deploy/` — reverse proxy configuration
+- `deploy/` — reverse proxy template and CloudPanel deployment guide/scripts

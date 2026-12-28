@@ -2,7 +2,9 @@ import { mkdir, readFile, writeFile, unlink } from "node:fs/promises";
 import path from "node:path";
 import { GetObjectCommand, PutObjectCommand, DeleteObjectCommand, S3Client } from "@aws-sdk/client-s3";
 
-const LOCAL_ROOT = path.join(process.cwd(), ".data", "uploads");
+const LOCAL_ROOT = process.env.MEDIA_ROOT
+  ? path.resolve(process.env.MEDIA_ROOT)
+  : path.join(process.cwd(), ".data", "uploads");
 const SAFE_KEY = /^[a-zA-Z0-9/_-]+\.[a-zA-Z0-9]+$/;
 
 let s3Client: S3Client | undefined;
