@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import bootstrapData from "@/lib/bootstrap-data.json";
 import permissionData from "@/lib/permissions.json";
 import { hashPassword } from "@/lib/crypto";
@@ -373,13 +373,16 @@ export async function seedDatabase(database: Database) {
   }
 
   for (const item of cmsItemSeeds) {
+    const title = item.title ?? null;
+    const label = item.label ?? null;
     const [existing] = await database
       .select({ id: contentItems.id })
       .from(contentItems)
       .where(
         and(
           eq(contentItems.contentKey, item.contentKey),
-          eq(contentItems.title, item.title ?? item.label ?? ""),
+          title === null ? isNull(contentItems.title) : eq(contentItems.title, title),
+          label === null ? isNull(contentItems.label) : eq(contentItems.label, label),
           eq(contentItems.sortOrder, item.sortOrder ?? 0),
         ),
       )

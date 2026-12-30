@@ -5,6 +5,7 @@ export const adminNavigation = [
       "pages",
       "announcements",
       "ministries",
+      "ministry-pages",
       "service-schedules",
       "events",
       "sermons",

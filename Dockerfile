@@ -13,8 +13,8 @@ WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json ./
 COPY drizzle ./drizzle
-COPY scripts/migrate.mjs scripts/seed.mjs ./scripts/
-COPY src/lib/bootstrap-data.json src/lib/permissions.json ./src/lib/
+COPY scripts/migrate.mjs scripts/seed.mjs scripts/seed-cms.mjs ./scripts/
+COPY src/lib/bootstrap-data.json src/lib/permissions.json src/lib/cms-seed-data.json ./src/lib/
 CMD ["npm", "run", "db:setup"]
 
 FROM node:24-alpine AS runner

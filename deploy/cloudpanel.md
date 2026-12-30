@@ -180,7 +180,17 @@ git pull
 bash deploy/cloudpanel/deploy.sh
 ```
 
-Migrations are checksummed and idempotent; seeding never overwrites existing rows. Re-run `pm2 save` after PM2 changes.
+Migrations are checksummed and idempotent; seeding never overwrites existing rows (including edited content blocks and existing user passwords). It inserts only missing CMS blocks/items/ministry pages/service pages/navigation defaults. If you already deployed before CMS seeding was included, backfill missing homepage/navigation content without touching existing data by running:
+
+```bash
+cd /home/<SITE_USER>/htdocs/<DOMAIN>
+set -a; . ./.env; set +a
+npm run db:seed
+```
+
+To regenerate `src/lib/cms-seed-data.json` after editing `src/lib/cms-bootstrap.ts` in the repo, run `npm run cms:export` and commit the updated JSON.
+
+Re-run `pm2 save` after PM2 changes.
 
 **Daily backup** (as `<SITE_USER>`, `crontab -e`):
 

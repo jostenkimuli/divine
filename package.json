@@ -13,7 +13,8 @@
     "db:migrate": "node scripts/migrate.mjs",
     "db:seed": "node scripts/seed.mjs",
     "db:setup": "npm run db:migrate && npm run db:seed",
-    "db:verify": "node scripts/verify-schema.mjs"
+    "db:verify": "node scripts/verify-schema.mjs",
+    "cms:export": "node scripts/export-cms-seed.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1194.0",

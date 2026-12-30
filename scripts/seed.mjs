@@ -1,6 +1,7 @@
 import { randomBytes, scryptSync } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import postgres from "postgres";
+import { seedCmsContent } from "./seed-cms.mjs";
 
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
@@ -10,6 +11,7 @@ if (!databaseUrl) {
 
 const bootstrap = JSON.parse(await readFile("src/lib/bootstrap-data.json", "utf8"));
 const permissions = JSON.parse(await readFile("src/lib/permissions.json", "utf8"));
+const cmsData = JSON.parse(await readFile("src/lib/cms-seed-data.json", "utf8"));
 const sql = postgres(databaseUrl, { max: 1 });
 
 function hashPassword(password) {
@@ -86,9 +88,11 @@ try {
   const organization = bootstrap.organization;
   const settings = [
     ["organization", organization],
+    ["description", cmsData.settings?.description ?? organization.description],
     ["languages", organization.languages],
     ["vision", organization.vision],
     ["mission", organization.mission],
+    ["timezoneLabel", cmsData.settings?.timezoneLabel ?? "East Africa Time (EAT)"],
   ];
 
   for (const [key, value] of settings) {
@@ -140,6 +144,8 @@ try {
       ON CONFLICT (code) DO NOTHING
     `;
   }
+
+  await seedCmsContent(sql, bootstrap, cmsData);
 
   console.log("Database seed complete.");
 } finally {

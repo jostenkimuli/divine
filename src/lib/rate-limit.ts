@@ -22,6 +22,14 @@ export async function checkRateLimit(
   namespace: string,
   options: { limit: number; windowMs: number },
 ) {
+  if (process.env.NODE_ENV !== "production") {
+    return {
+      allowed: true,
+      remaining: options.limit,
+      resetAt: Date.now() + options.windowMs,
+    };
+  }
+
   const key = `${namespace}:${getClientIdentifier(request)}`;
   const now = Date.now();
   const resetAt = now + options.windowMs;
