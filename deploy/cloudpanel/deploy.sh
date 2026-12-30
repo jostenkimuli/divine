@@ -36,6 +36,16 @@ for name in DATABASE_URL APP_URL ADMIN_EMAIL ADMIN_PASSWORD ENCRYPTION_KEY; do
   fi
 done
 
+# Standalone server.js changes cwd to .next/standalone, so MEDIA_ROOT must be absolute.
+if [ -z "${MEDIA_ROOT:-}" ]; then
+  export MEDIA_ROOT="$HOME/media/uploads"
+fi
+if [[ "$MEDIA_ROOT" != /* ]]; then
+  echo "MEDIA_ROOT must be an absolute path (standalone server changes cwd). Example: MEDIA_ROOT=/home/<SITE_USER>/media/uploads" >&2
+  exit 1
+fi
+mkdir -p "$MEDIA_ROOT"
+
 if ! [[ "$ENCRYPTION_KEY" =~ ^[0-9a-fA-F]{64}$ ]]; then
   echo "ENCRYPTION_KEY must be 64 hexadecimal characters (openssl rand -hex 32)." >&2
   exit 1
@@ -46,14 +56,21 @@ export HOSTNAME=127.0.0.1
 export PORT="${APP_PORT:-${PORT:-3000}}"
 export APP_PORT="$PORT"
 
-echo "Installing dependencies..."
-npm ci
-
-echo "Building Next.js..."
-npm run build
+echo "Installing dependencies (including devDependencies needed for the build)..."
+npm ci --include=dev
 
 echo "Applying database migrations and seeding approved content..."
 npm run db:setup
+
+echo "Building Next.js (standalone)..."
+npm run build
+
+# Standalone server expects static assets and public/ alongside server.js.
+if [ -d public ]; then
+  cp -r public .next/standalone/
+fi
+mkdir -p .next/standalone/.next
+cp -r .next/static .next/standalone/.next/
 
 if ! command -v pm2 >/dev/null 2>&1; then
   echo "PM2 is not installed. Install it for the site user with 'npm install -g pm2' and rerun." >&2
@@ -61,8 +78,9 @@ if ! command -v pm2 >/dev/null 2>&1; then
 fi
 
 echo "Starting/restarting the application with PM2..."
-pm2 start deploy/cloudpanel/ecosystem.config.cjs --update-env >/dev/null 2>&1 \
-  || pm2 restart adwmi --update-env >/dev/null
+# Delete first so PM2 picks up any script/port changes in ecosystem.config.cjs cleanly.
+pm2 delete adwmi >/dev/null 2>&1 || true
+pm2 start deploy/cloudpanel/ecosystem.config.cjs --update-env
 pm2 save
 
 echo "Checking health at http://127.0.0.1:${PORT}/api/health ..."
