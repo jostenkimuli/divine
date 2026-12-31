@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, Download, MapPin, QrCode } from "lucide-react";
+import { ArrowLeft, CalendarDays, Download, MapPin, PlayCircle, QrCode } from "lucide-react";
 import { EventRegistrationForm } from "@/components/forms/event-registration-form";
 import { PageHero } from "@/components/ui/page-hero";
 import { formatEventDate } from "@/lib/format";
@@ -34,6 +34,11 @@ export default async function EventDetailPage({ params }: PageProps) {
   const registrationUrl = `/events/${event.slug}#register`;
   const hasRegistration = event.registrationMode === "internal";
   const hasExternalRegistration = event.registrationMode === "external" && Boolean(event.registrationUrl);
+  // eslint-disable-next-line react-hooks/purity -- server render checks current time to show the live stream button during an active event.
+  const now = Date.now();
+  const startsAtMs = event.startsAt.getTime();
+  const endsAtMs = event.endsAt ? event.endsAt.getTime() : startsAtMs + 4 * 60 * 60 * 1000;
+  const isLiveNow = Boolean(event.streamUrl) && now >= startsAtMs && now <= endsAtMs;
 
   return (
     <>
@@ -117,16 +122,29 @@ export default async function EventDetailPage({ params }: PageProps) {
               <div className="rounded-xl border border-line bg-ivory p-6 sm:p-7">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-burgundy">About this event</p>
                 <div className="mt-4 whitespace-pre-wrap text-base leading-8 text-navy/85">{event.description}</div>
-                {hasExternalRegistration ? (
-                  <a
-                    href={event.registrationUrl!}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                    className="mt-6 inline-flex rounded-lg bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-navy-light"
-                  >
-                    Register for this event
-                  </a>
-                ) : null}
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {isLiveNow ? (
+                    <a
+                      href={event.streamUrl!}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      className="inline-flex items-center gap-2 rounded-lg bg-burgundy px-5 py-3 text-sm font-bold text-white transition hover:bg-burgundy-dark"
+                    >
+                      <PlayCircle className="size-4" aria-hidden="true" />
+                      Watch live
+                    </a>
+                  ) : null}
+                  {hasExternalRegistration ? (
+                    <a
+                      href={event.registrationUrl!}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      className="inline-flex rounded-lg bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-navy-light"
+                    >
+                      Register for this event
+                    </a>
+                  ) : null}
+                </div>
               </div>
 
               {hasRegistration ? (

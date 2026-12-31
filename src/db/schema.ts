@@ -276,6 +276,7 @@ export const events = pgTable(
     address: text("address"),
     registrationMode: registrationMode("registration_mode").notNull().default("none"),
     registrationUrl: text("registration_url"),
+    streamUrl: text("stream_url"),
     capacity: integer("capacity"),
     registrationFields: jsonb("registration_fields").notNull().default([]),
     status: contentStatus("status").notNull().default("draft"),

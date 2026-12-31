@@ -22,6 +22,7 @@ function inputType(field: ResourceFormField) {
   if (field.sqlType === "virtual_password") return "password";
   if (field.key === "email") return "email";
   if (field.key === "phone") return "tel";
+  if (field.key.toLowerCase().endsWith("url")) return "url";
   if (field.sqlType.includes("int") || field.sqlType.includes("numeric") || field.sqlType.includes("double") || field.sqlType.includes("real")) return "number";
   if (field.sqlType.includes("timestamp")) return "datetime-local";
   if (field.sqlType === "date") return "date";

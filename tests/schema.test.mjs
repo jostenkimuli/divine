@@ -12,6 +12,7 @@ const migrationFiles = [
   "drizzle/0005_testimony_media.sql",
   "drizzle/0006_cms_content.sql",
   "drizzle/0007_event_registration_form.sql",
+  "drizzle/0008_event_stream_url.sql",
 ];
 
 test("migration chain creates the complete platform schema", async () => {
@@ -52,6 +53,15 @@ test("migration chain creates the complete platform schema", async () => {
     assert.ok(testimonyNames.includes("residence"));
     assert.ok(testimonyNames.includes("image_url"));
     assert.ok(testimonyNames.includes("image_key"));
+
+    const { rows: eventColumns } = await client.query(`
+      SELECT column_name
+      FROM information_schema.columns
+      WHERE table_name = 'events'
+    `);
+    const eventNames = eventColumns.map((column) => column.column_name);
+    assert.ok(eventNames.includes("stream_url"));
+    assert.ok(eventNames.includes("registration_fields"));
 
     const { rows: indexes } = await client.query(`
       SELECT indexname FROM pg_indexes WHERE schemaname = 'public'

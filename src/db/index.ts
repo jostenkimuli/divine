@@ -16,6 +16,7 @@ const migrationFiles = [
   "0005_testimony_media.sql",
   "0006_cms_content.sql",
   "0007_event_registration_form.sql",
+  "0008_event_stream_url.sql",
 ];
 
 function createPostgresDatabase(url: string) {
