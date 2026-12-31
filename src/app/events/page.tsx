@@ -66,10 +66,10 @@ export default async function EventsPage() {
                   {event.summary ? (
                     <p className="mt-3 text-sm leading-6 text-muted">{event.summary}</p>
                   ) : null}
-                  {event.venue ? (
+                  {event.venue || event.address ? (
                     <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-navy/75">
                       <MapPin className="size-4 text-gold" aria-hidden="true" />
-                      {event.venue}
+                      {event.venue || event.address}
                     </p>
                   ) : null}
                   <div className="mt-6 flex flex-wrap gap-3">

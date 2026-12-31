@@ -434,7 +434,9 @@ export function inputSchema(resourceKey: string, mode: "create" | "update") {
       !primaryKeys.has(field.key) &&
       field.key !== "id" &&
       field.key !== "createdAt" &&
-      field.key !== "updatedAt",
+      field.key !== "updatedAt" &&
+      field.key !== "createdBy" &&
+      field.key !== "updatedBy",
   );
 
   for (const field of editable) {

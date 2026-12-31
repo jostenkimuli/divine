@@ -195,7 +195,11 @@ export async function getRecord(
   return serializeRow(resourceKey, row as Record<string, unknown>, options);
 }
 
-export async function createRecord(resourceKey: string, body: unknown) {
+export async function createRecord(
+  resourceKey: string,
+  body: unknown,
+  options: { actorId?: string } = {},
+) {
   const resource = getResource(resourceKey);
   if (resource.readOnly) {
     throw new AuthError(403, "READ_ONLY", "This resource cannot be changed.");
@@ -206,6 +210,12 @@ export async function createRecord(resourceKey: string, body: unknown) {
 
   if (password && resourceKey === "users") {
     values.passwordHash = hashPassword(password);
+  }
+
+  const columns = getColumns(resourceKey);
+  if (options.actorId) {
+    if (columns.createdBy) values.createdBy = options.actorId;
+    if (columns.updatedBy) values.updatedBy = options.actorId;
   }
 
   const cleaned = Object.fromEntries(
@@ -220,7 +230,12 @@ export async function createRecord(resourceKey: string, body: unknown) {
   return serializeRow(resourceKey, row as Record<string, unknown>, { revealSensitive: true });
 }
 
-export async function updateRecord(resourceKey: string, rawId: string, body: unknown) {
+export async function updateRecord(
+  resourceKey: string,
+  rawId: string,
+  body: unknown,
+  options: { actorId?: string } = {},
+) {
   const resource = getResource(resourceKey);
   if (resource.readOnly) {
     throw new AuthError(403, "READ_ONLY", "This resource cannot be changed.");
@@ -231,6 +246,14 @@ export async function updateRecord(resourceKey: string, rawId: string, body: unk
 
   if (password && resourceKey === "users") {
     values.passwordHash = hashPassword(password);
+  }
+
+  const columns = getColumns(resourceKey);
+  if (options.actorId && columns.updatedBy) {
+    values.updatedBy = options.actorId;
+  }
+  if (columns.updatedAt) {
+    values.updatedAt = new Date();
   }
 
   const cleaned = Object.fromEntries(

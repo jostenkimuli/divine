@@ -8,16 +8,22 @@ function labelFor(field: AdminField) {
     .replace(/^./, (letter) => letter.toUpperCase());
 }
 
+function isHiddenFormField(resourceKey: string, field: AdminField) {
+  if (["id", "createdAt", "updatedAt", "createdBy", "updatedBy", "passwordHash"].includes(field.key)) {
+    return true;
+  }
+  if (field.virtual && field.key !== "password") return true;
+  // Events use `venue` as the public location field; `address` is a duplicate in the form.
+  if (resourceKey === "events" && field.key === "address") return true;
+  return false;
+}
+
 export function formFieldsFor(resourceKey: string): ResourceFormField[] {
   return getFields(resourceKey)
-    .filter(
-      (field) =>
-        !["id", "createdAt", "updatedAt", "passwordHash"].includes(field.key) &&
-        (!field.virtual || field.key === "password"),
-    )
+    .filter((field) => !isHiddenFormField(resourceKey, field))
     .map((field) => ({
       key: field.key,
-      label: labelFor(field),
+      label: resourceKey === "events" && field.key === "venue" ? "Venue / location" : labelFor(field),
       sqlType: field.sqlType,
       options: field.options,
       defaultValue: field.defaultValue,

@@ -21,7 +21,7 @@ async function update(request: Request, routeContext: RouteContext) {
   const id = paramString(params.id);
   const { context } = await requireWriteAccess(resourceKey);
   const body = await readJsonBody(request);
-  const record = await updateRecord(resourceKey, id, body);
+  const record = await updateRecord(resourceKey, id, body, { actorId: context.user.id });
 
   await logAudit(context, "admin.update", resourceKey, id, {}, request);
   return Response.json({ data: record });

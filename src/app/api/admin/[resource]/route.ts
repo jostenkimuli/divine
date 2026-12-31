@@ -20,7 +20,7 @@ export const POST = apiRoute(async (request, routeContext) => {
   const resourceKey = paramString(params.resource);
   const { context } = await requireWriteAccess(resourceKey);
   const body = await readJsonBody(request);
-  const record = await createRecord(resourceKey, body);
+  const record = await createRecord(resourceKey, body, { actorId: context.user.id });
 
   await logAudit(context, "admin.create", resourceKey, null, {}, request);
   return Response.json({ data: record }, { status: 201 });

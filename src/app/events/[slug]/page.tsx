@@ -79,13 +79,12 @@ export default async function EventDetailPage({ params }: PageProps) {
                   <CalendarDays className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                   <span>{formatEventDate(event.startsAt, event.endsAt)}</span>
                 </p>
-                {event.venue ? (
+                {event.venue || event.address ? (
                   <p className="mt-3 flex items-start gap-2 text-sm font-semibold text-navy">
                     <MapPin className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
-                    <span>{event.venue}</span>
+                    <span>{event.venue || event.address}</span>
                   </p>
                 ) : null}
-                {event.address ? <p className="mt-2 pl-6 text-sm leading-6 text-muted">{event.address}</p> : null}
               </div>
 
               <div className="mt-5 rounded-xl border border-line bg-white p-5 shadow-card">
