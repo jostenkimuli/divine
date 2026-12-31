@@ -2,6 +2,7 @@ import { getTableConfig, type AnyPgTable, PgColumn } from "drizzle-orm/pg-core";
 import { z, type ZodTypeAny } from "zod";
 import * as schema from "@/db/schema";
 import { REDACTED } from "@/lib/admin/constants";
+import { fieldOptionsFor } from "@/lib/admin/field-options";
 import { decryptSensitive, encryptSensitive } from "@/lib/crypto";
 
 export type ResourceDefinition = {
@@ -316,17 +317,6 @@ export const resources: Record<string, ResourceDefinition> = {
   },
 };
 
-const enumValues: Record<string, string[]> = {
-  user_status: ["invited", "active", "suspended"],
-  content_status: ["draft", "pending_review", "published", "archived"],
-  submission_status: ["new", "in_progress", "resolved", "archived"],
-  confidentiality_level: ["standard", "restricted"],
-  contact_method: ["none", "phone", "email"],
-  registration_mode: ["none", "external", "internal"],
-  media_visibility: ["public", "private"],
-  token_type: ["password_reset", "email_verification"],
-};
-
 export type AdminField = {
   key: string;
   name: string;
@@ -334,8 +324,10 @@ export type AdminField = {
   sqlType: string;
   required: boolean;
   hasDefault: boolean;
+  defaultValue?: string;
   sensitive: boolean;
   options?: string[];
+  strictOptions?: boolean;
   virtual?: boolean;
 };
 
@@ -362,8 +354,9 @@ export function getFields(resourceKey: string) {
     sqlType: column.getSQLType(),
     required: column.notNull,
     hasDefault: column.default !== undefined,
+    defaultValue: typeof column.default === "string" ? column.default : undefined,
     sensitive: (resource.sensitive ?? []).includes(column.name),
-    options: enumValues[column.dataType],
+    ...fieldOptionsFor(resourceKey, key, column.enumValues),
   }));
 
   if (resourceKey === "users") {
@@ -401,7 +394,7 @@ export function getPrimaryKeys(resourceKey: string) {
 
 function zodForField(field: AdminField) {
   const sqlType = field.sqlType.toLowerCase();
-  if (field.options) {
+  if (field.options && field.strictOptions) {
     return z.string().refine((value) => field.options?.includes(value), {
       message: `Choose one of: ${field.options.join(", ")}.`,
     });

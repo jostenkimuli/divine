@@ -20,6 +20,7 @@ export function formFieldsFor(resourceKey: string): ResourceFormField[] {
       label: labelFor(field),
       sqlType: field.sqlType,
       options: field.options,
+      defaultValue: field.defaultValue,
       required: field.required && !field.virtual,
       hasDefault: field.hasDefault,
       sensitive: Boolean(field.sensitive || field.virtual),

@@ -4,6 +4,7 @@ import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { REDACTED } from "@/lib/admin/constants";
+import { formatOptionLabel, optionsWithCurrent } from "@/lib/admin/field-options";
 import { RegistrationFieldsBuilder } from "@/components/admin/registration-fields-builder";
 
 export type ResourceFormField = {
@@ -11,6 +12,7 @@ export type ResourceFormField = {
   label: string;
   sqlType: string;
   options?: string[];
+  defaultValue?: string;
   required: boolean;
   hasDefault?: boolean;
   sensitive: boolean;
@@ -115,6 +117,13 @@ export function ResourceForm({
     <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
       {fields.map((field) => {
         const isRegistrationBuilder = resourceKey === "events" && field.key === "registrationFields";
+        const initialOption = initialValue(field, initial?.[field.key]);
+        const selectedOption = isEdit
+          ? initialOption
+          : initialOption || field.defaultValue || "";
+        const optionChoices = field.options
+          ? optionsWithCurrent(field.options, selectedOption)
+          : undefined;
         return (
         <div key={field.key} className={field.sqlType.includes("json") ? "sm:col-span-2" : undefined}>
           {!isRegistrationBuilder ? (
@@ -124,17 +133,17 @@ export function ResourceForm({
             </label>
           ) : null}
 
-          {field.options ? (
+          {optionChoices ? (
             <select
               id={`field-${field.key}`}
               name={field.key}
-              defaultValue={initialValue(field, initial?.[field.key])}
+              defaultValue={selectedOption}
               className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm"
             >
               <option value="">Choose…</option>
-              {field.options.map((option) => (
+              {optionChoices.map((option) => (
                 <option key={option} value={option}>
-                  {option.replaceAll("_", " ")}
+                  {formatOptionLabel(option)}
                 </option>
               ))}
             </select>
