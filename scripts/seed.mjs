@@ -93,6 +93,7 @@ try {
     ["vision", organization.vision],
     ["mission", organization.mission],
     ["timezoneLabel", cmsData.settings?.timezoneLabel ?? "East Africa Time (EAT)"],
+    ["typography", { body: "inter", headings: "playfair", navigation: "inter", buttons: "inter" }],
   ];
 
   for (const [key, value] of settings) {

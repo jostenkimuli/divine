@@ -1,24 +1,18 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
 import { Suspense } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeaderNav } from "@/components/layout/site-header-nav";
 import { BrandMark } from "@/components/ui/brand-mark";
-import { getSiteProfile } from "@/lib/public-content";
+import { fontVariableClasses } from "@/lib/fonts";
+import { getSiteProfile, getTypographySettings } from "@/lib/public-content";
 import { siteConfig } from "@/lib/site-config";
+import { buildTypographyCss } from "@/lib/typography";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
+async function TypographyStyles() {
+  const typography = await getTypographySettings();
+  return <style>{buildTypographyCss(typography)}</style>;
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getSiteProfile();
@@ -103,8 +97,11 @@ function HeaderFallback() {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={fontVariableClasses}>
       <body className="min-h-screen bg-white text-navy antialiased">
+        <Suspense fallback={null}>
+          <TypographyStyles />
+        </Suspense>
         <Suspense fallback={null}>
           <OrganizationJsonLd />
         </Suspense>

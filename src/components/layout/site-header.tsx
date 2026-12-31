@@ -30,6 +30,7 @@ type SmartLinkProps = {
   className?: string;
   onClick?: () => void;
   "aria-current"?: "page" | undefined;
+  "data-font-role"?: "buttons" | "navigation";
   isExternal?: boolean;
   openInNewTab?: boolean;
 };
@@ -248,6 +249,7 @@ export function SiteHeader({
               <SmartLink
                 href={actions.watchHref}
                 isExternal={/^https?:/.test(actions.watchHref)}
+                data-font-role="buttons"
                 className="hidden min-h-10 items-center gap-2 rounded-md border border-navy/20 px-3.5 py-2 text-xs font-semibold text-navy transition-colors hover:border-gold hover:bg-gold-pale lg:inline-flex"
               >
                 <Play className="size-3.5 fill-current" aria-hidden="true" />
@@ -258,6 +260,7 @@ export function SiteHeader({
               <SmartLink
                 href={actions.giveHref}
                 isExternal={/^https?:/.test(actions.giveHref)}
+                data-font-role="buttons"
                 className="hidden min-h-10 items-center rounded-md bg-burgundy px-5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-burgundy-dark sm:inline-flex"
               >
                 {actions.giveLabel}
@@ -346,6 +349,7 @@ export function SiteHeader({
                   <SmartLink
                     href={actions.watchHref}
                     isExternal={/^https?:/.test(actions.watchHref)}
+                    data-font-role="buttons"
                     className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-navy/20 px-4 text-sm font-semibold text-navy"
                   >
                     <Play className="size-4" aria-hidden="true" />
@@ -356,6 +360,7 @@ export function SiteHeader({
                   <SmartLink
                     href={actions.giveHref}
                     isExternal={/^https?:/.test(actions.giveHref)}
+                    data-font-role="buttons"
                     className="inline-flex min-h-11 items-center justify-center rounded-md bg-burgundy px-4 text-sm font-semibold text-white"
                   >
                     {actions.giveLabel}

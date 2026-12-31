@@ -45,7 +45,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
                 const resource = resources[key];
                 return resource && hasPermission(context.permissions, resource.read);
               });
-              if (!links.length) return null;
+              const showTypography =
+                group.label === "Website" && hasPermission(context.permissions, "settings:read");
+              if (!links.length && !showTypography) return null;
 
               return (
                 <div key={group.label}>
@@ -61,6 +63,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
                         >
                           {resources[key].label}
                         </Link>
+                        {key === "site-settings" && showTypography ? (
+                          <Link
+                            href="/admin/typography"
+                            className="mt-1 block rounded-md border border-gold/25 bg-gold-pale/50 px-3 py-2 text-sm font-semibold text-burgundy transition hover:bg-gold-pale"
+                          >
+                            Fonts &amp; typography
+                          </Link>
+                        ) : null}
                       </li>
                     ))}
                   </ul>

@@ -31,6 +31,12 @@ import {
   cmsNavItemSeeds,
 } from "@/lib/cms-bootstrap";
 import { siteConfig, type NavItem } from "@/lib/site-config";
+import {
+  DEFAULT_TYPOGRAPHY,
+  normalizeTypographySettings,
+  TYPOGRAPHY_SETTING_KEY,
+  type TypographySettings,
+} from "@/lib/typography";
 
 export type PublicMinistry = {
   slug: string;
@@ -209,6 +215,23 @@ export async function getPublicSettings(): Promise<Record<string, unknown>> {
   const database = await getOptionalDatabase();
   if (!database) return {};
   return readPublicSettings(database);
+}
+
+export async function getTypographySettings(): Promise<TypographySettings> {
+  const database = await getOptionalDatabase();
+  if (!database) return DEFAULT_TYPOGRAPHY;
+
+  try {
+    const [row] = await database
+      .select({ settingValue: siteSettings.settingValue })
+      .from(siteSettings)
+      .where(eq(siteSettings.settingKey, TYPOGRAPHY_SETTING_KEY))
+      .limit(1);
+
+    return row ? normalizeTypographySettings(row.settingValue) : DEFAULT_TYPOGRAPHY;
+  } catch {
+    return DEFAULT_TYPOGRAPHY;
+  }
 }
 
 export type PublicServicePage = typeof servicePages.$inferSelect;

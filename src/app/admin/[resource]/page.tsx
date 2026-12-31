@@ -91,6 +91,21 @@ export default async function AdminResourceListPage({
 
       {resourceKey === "media" && canWrite ? <MediaUploadForm /> : null}
 
+      {resourceKey === "site-settings" ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold/30 bg-gold-pale/60 px-5 py-4">
+          <p className="text-sm text-navy">
+            <span className="font-bold">Looking to change website fonts?</span> Choose typefaces for body
+            text, headings, menus and buttons with a live preview.
+          </p>
+          <Link
+            href="/admin/typography"
+            className="rounded-lg bg-navy px-4 py-2 text-xs font-bold text-white transition hover:bg-navy-light"
+          >
+            Open Fonts &amp; typography →
+          </Link>
+        </div>
+      ) : null}
+
       <section className="rounded-xl border border-line bg-white p-5 shadow-card">
         <form method="get" className="flex flex-wrap gap-3" role="search">
           <label htmlFor="resource-search" className="sr-only">

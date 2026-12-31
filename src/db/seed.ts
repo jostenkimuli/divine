@@ -3,6 +3,7 @@ import bootstrapData from "@/lib/bootstrap-data.json";
 import permissionData from "@/lib/permissions.json";
 import { hashPassword } from "@/lib/crypto";
 import { siteConfig } from "@/lib/site-config";
+import { DEFAULT_TYPOGRAPHY } from "@/lib/typography";
 import type { Database } from "@/db";
 import {
   contentBlocks,
@@ -129,6 +130,7 @@ export async function seedDatabase(database: Database) {
     ["vision", bootstrapData.organization.vision],
     ["mission", bootstrapData.organization.mission],
     ["timezoneLabel", siteConfig.timezoneLabel],
+    ["typography", DEFAULT_TYPOGRAPHY],
   ] as const;
 
   for (const [key, value] of settings) {

@@ -32,7 +32,9 @@ export default async function AdminDashboardPage() {
           const resource = resources[key];
           return resource && hasPermission(context.permissions, resource.read);
         });
-        if (!links.length) return null;
+        const showTypography =
+          group.label === "Website" && hasPermission(context.permissions, "settings:read");
+        if (!links.length && !showTypography) return null;
 
         return (
           <section key={group.label}>
@@ -61,6 +63,25 @@ export default async function AdminDashboardPage() {
                   </Link>
                 );
               })}
+              {showTypography ? (
+                <Link
+                  href="/admin/typography"
+                  className="group flex items-center justify-between gap-4 rounded-xl border border-gold/30 bg-gold-pale/40 p-5 shadow-card transition hover:-translate-y-0.5 hover:border-gold/60"
+                >
+                  <span>
+                    <span className="block text-sm font-bold text-navy">Fonts &amp; typography</span>
+                    <span className="mt-1 block text-xs text-muted">
+                      {hasPermission(context.permissions, "settings:write")
+                        ? "Change fonts for body text, headings, menus and buttons"
+                        : "View website font settings"}
+                    </span>
+                  </span>
+                  <ArrowRight
+                    className="size-4 shrink-0 text-burgundy transition group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              ) : null}
             </div>
           </section>
         );

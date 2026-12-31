@@ -18,9 +18,19 @@
   --shadow-card: 0 12px 35px rgba(9, 45, 80, 0.08);
 }
 
+@theme {
+  /* Non-inline so .font-display and .font-sans read these variables dynamically at runtime. */
+  --font-display: var(--font-family-playfair);
+  --font-sans: var(--font-family-inter);
+}
+
 :root {
   color-scheme: light;
   --site-header-height: 108px;
+  --font-display: var(--font-family-playfair);
+  --font-sans: var(--font-family-inter);
+  --font-nav: var(--font-family-inter);
+  --font-button: var(--font-family-inter);
 }
 
 * {
@@ -36,8 +46,35 @@ body {
   margin: 0;
   background: #ffffff;
   color: #092d50;
-  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   text-rendering: optimizeLegibility;
+}
+
+/* Role-based font hooks (admin → Fonts & typography). Wrapped in :where() with zero
+   specificity so explicit Tailwind font-* utility classes always take precedence. */
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+:where(button, input[type="submit"], input[type="button"]) {
+  font-family: var(--font-button), Arial, Helvetica, sans-serif;
+}
+
+:where(
+  header nav a,
+  header nav button,
+  #mobile-navigation a,
+  #mobile-navigation button
+) {
+  font-family: var(--font-nav), Arial, Helvetica, sans-serif;
+}
+
+[data-font-role="navigation"] {
+  font-family: var(--font-nav), Arial, Helvetica, sans-serif;
+}
+
+[data-font-role="buttons"] {
+  font-family: var(--font-button), Arial, Helvetica, sans-serif;
 }
 
 ::selection {
