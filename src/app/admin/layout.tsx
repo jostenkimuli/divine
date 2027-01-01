@@ -33,12 +33,20 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="container-page grid gap-8 py-10 lg:grid-cols-[240px_minmax(0,1fr)]">
         <aside aria-label="Administration navigation">
           <nav className="space-y-6 rounded-xl border border-line bg-white p-5 shadow-card">
-            <Link
-              href="/admin"
-              className="block rounded-lg bg-navy px-3 py-2 text-sm font-bold text-white"
-            >
-              Dashboard
-            </Link>
+            <div className="space-y-1">
+              <Link
+                href="/admin"
+                className="block rounded-lg bg-navy px-3 py-2 text-sm font-bold text-white"
+              >
+                Dashboard
+              </Link>
+              <Link
+                href="/admin/manual"
+                className="block rounded-md px-3 py-2 text-sm font-semibold text-navy transition hover:bg-gold-pale hover:text-burgundy"
+              >
+                Content editing manual
+              </Link>
+            </div>
 
             {adminNavigation.map((group) => {
               const links = group.resources.filter((key) => {

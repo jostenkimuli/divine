@@ -25,6 +25,15 @@ export default async function AdminDashboardPage() {
           Roles are enforced on every server action and API request. Sensitive values stay encrypted
           at rest and are only revealed to accounts with the appropriate permission.
         </p>
+        <div className="mt-6">
+          <Link
+            href="/admin/manual"
+            className="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-white px-4 py-2.5 text-sm font-bold text-navy transition hover:bg-ivory"
+          >
+            Open content editing manual
+            <ArrowRight className="size-4 text-burgundy" aria-hidden="true" />
+          </Link>
+        </div>
       </section>
 
       {adminNavigation.map((group) => {

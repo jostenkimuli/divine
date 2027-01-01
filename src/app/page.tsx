@@ -41,7 +41,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const [
     hero,
-    gathering,
     servicesBlock,
     visionMission,
     visionNote,
@@ -69,7 +68,6 @@ export default async function HomePage() {
     upcomingEvents,
   ] = await Promise.all([
     getCmsContent("home.hero"),
-    getCmsContent("home.hero-gathering"),
     getCmsContent("home.services"),
     getCmsContent("home.vision-mission"),
     getCmsContent("home.vision-note"),
@@ -141,14 +139,6 @@ export default async function HomePage() {
           primaryHref: hero.primaryHref,
           secondaryLabel: hero.secondaryLabel,
           secondaryHref: hero.secondaryHref,
-        }}
-        gathering={{
-          eyebrow: gathering.eyebrow,
-          title: gathering.title,
-          body: gathering.body,
-          summary: gathering.summary,
-          primaryLabel: gathering.primaryLabel,
-          primaryHref: gathering.primaryHref,
         }}
         heroServices={heroServices.map((service) => ({
           id: service.id,
