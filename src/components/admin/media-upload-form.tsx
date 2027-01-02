@@ -16,7 +16,8 @@ export function MediaUploadForm() {
     setMessage("");
     setError("");
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     try {
       const response = await fetch("/api/admin/media/upload", {
         method: "POST",
@@ -29,7 +30,7 @@ export function MediaUploadForm() {
         throw new Error(payload?.error?.message ?? "The file could not be uploaded.");
       }
 
-      event.currentTarget.reset();
+      form.reset();
       setMessage("File uploaded successfully.");
       router.refresh();
     } catch (uploadError) {
