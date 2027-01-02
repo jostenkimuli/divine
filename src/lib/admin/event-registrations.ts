@@ -181,16 +181,7 @@ export function matchesRegistrationQuery(
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   if (!terms.length) return true;
 
-  const haystack = [
-    row.name,
-    row.email,
-    row.phone,
-    row.whatsappNumber,
-    row.placeOfResidence,
-    row.status,
-    registrationStatusLabel(row.status),
-    ...Object.values(row.customAnswers).map(formatCustomAnswer),
-  ]
+  const haystack = [row.name, row.phone, row.placeOfResidence]
     .filter(Boolean)
     .join(" ")
     .toLowerCase();

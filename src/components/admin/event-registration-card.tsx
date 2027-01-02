@@ -7,12 +7,10 @@ import type { EventRegistrationGroup } from "@/lib/admin/event-registrations";
 import {
   formatRegistrationDate,
   matchesRegistrationQuery,
-  registrationStatusBadgeClass,
-  registrationStatusLabel,
 } from "@/lib/admin/event-registrations";
 
 const PAGE_SIZE = 10;
-const COLUMN_COUNT = 8;
+const COLUMN_COUNT = 4;
 
 export function EventRegistrationCard({
   group,
@@ -68,7 +66,7 @@ export function EventRegistrationCard({
                   setPage(1);
                 }}
                 aria-label={`Search ${group.event.title} registrations`}
-                placeholder="Search name, phone, email, status…"
+                placeholder="Search name, phone, residence…"
                 className="w-full rounded-lg border border-line bg-white py-2 pr-3 pl-9 text-sm text-navy placeholder:text-muted focus:border-navy focus:outline-none"
               />
             </div>
@@ -119,7 +117,7 @@ export function EventRegistrationCard({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[980px] border-collapse text-left text-sm">
+        <table className="w-full min-w-[640px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-line bg-ivory/60 text-xs uppercase tracking-wide text-muted">
               <th scope="col" className="px-4 py-3 font-bold">
@@ -129,19 +127,7 @@ export function EventRegistrationCard({
                 Phone
               </th>
               <th scope="col" className="px-3 py-3 font-bold">
-                WhatsApp
-              </th>
-              <th scope="col" className="px-3 py-3 font-bold">
-                Email
-              </th>
-              <th scope="col" className="px-3 py-3 font-bold">
                 Place of Residence
-              </th>
-              <th scope="col" className="px-3 py-3 font-bold">
-                Status
-              </th>
-              <th scope="col" className="px-3 py-3 font-bold">
-                Registered
               </th>
               <th scope="col" className="px-4 py-3 text-right font-bold">
                 Actions
@@ -158,14 +144,7 @@ export function EventRegistrationCard({
                   <td className="px-4 py-3 align-middle font-semibold text-navy">
                     {row.name || "—"}
                   </td>
-                  {(
-                    [
-                      row.phone,
-                      row.whatsappNumber,
-                      row.email,
-                      row.placeOfResidence,
-                    ] as const
-                  ).map((value, cellIndex) => (
+                  {([row.phone, row.placeOfResidence] as const).map((value, cellIndex) => (
                     <td key={cellIndex} className="px-3 py-3 align-middle text-navy">
                       {revealSensitive ? (
                         value || <span className="text-muted">—</span>
@@ -174,16 +153,6 @@ export function EventRegistrationCard({
                       )}
                     </td>
                   ))}
-                  <td className="px-3 py-3 align-middle">
-                    <span
-                      className={`inline-flex rounded-full px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${registrationStatusBadgeClass(row.status)}`}
-                    >
-                      {registrationStatusLabel(row.status)}
-                    </span>
-                  </td>
-                  <td className="px-3 py-3 align-middle whitespace-nowrap text-muted">
-                    {formatRegistrationDate(row.createdAt)}
-                  </td>
                   <td className="px-4 py-3 text-right align-middle">
                     <Link
                       href={`/admin/event-registrations/${encodeURIComponent(row.id)}`}
@@ -213,9 +182,7 @@ export function EventRegistrationCard({
             {filtered.length
               ? `Showing ${startIndex + 1}–${Math.min(startIndex + PAGE_SIZE, filtered.length)} of ${filtered.length}`
               : "0 results"}
-            {group.customColumns.length
-              ? ` · Extra answers (${group.customColumns.map((column) => column.label).join(", ")}) are on Details and in Excel exports`
-              : ""}
+            {" · WhatsApp, email, status, and custom answers are on Details and in Excel exports"}
           </span>
           {pageCount > 1 ? (
             <div className="flex items-center gap-2">

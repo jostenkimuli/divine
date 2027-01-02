@@ -317,8 +317,10 @@ test("registration search, custom formatting, and date formatting behave determi
   };
   assert.equal(matchesRegistrationQuery(row, "jane"), true);
   assert.equal(matchesRegistrationQuery(row, "NAKITTO kampala"), true);
-  assert.equal(matchesRegistrationQuery(row, "waitlist"), true);
-  assert.equal(matchesRegistrationQuery(row, "Yes"), true);
+  assert.equal(matchesRegistrationQuery(row, "+256 772"), true);
+  assert.equal(matchesRegistrationQuery(row, "waitlist"), false, "search matches visible card columns only");
+  assert.equal(matchesRegistrationQuery(row, "jane@example"), false, "hidden email is not matched on card search");
+  assert.equal(matchesRegistrationQuery(row, "Yes"), false, "hidden custom answers are not matched on card search");
   assert.equal(matchesRegistrationQuery(row, "gulu"), false);
   assert.equal(matchesRegistrationQuery(row, "   "), true);
 
