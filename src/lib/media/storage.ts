@@ -2,21 +2,26 @@ import { mkdir, readFile, writeFile, unlink } from "node:fs/promises";
 import path from "node:path";
 import { GetObjectCommand, PutObjectCommand, DeleteObjectCommand, S3Client } from "@aws-sdk/client-s3";
 
-const LOCAL_ROOT = process.env.MEDIA_ROOT
-  ? path.resolve(process.env.MEDIA_ROOT)
-  : path.join(process.cwd(), ".data", "uploads");
 const SAFE_KEY = /^[a-zA-Z0-9/_-]+\.[a-zA-Z0-9]+$/;
 
 let s3Client: S3Client | undefined;
 
+function localRoot() {
+  return process.env.MEDIA_ROOT
+    ? path.resolve(process.env.MEDIA_ROOT)
+    : path.join(process.cwd(), ".data", "uploads");
+}
+
 function getS3Config() {
-  const bucket = process.env.S3_BUCKET;
-  const region = process.env.S3_REGION ?? "us-east-1";
-  const accessKeyId = process.env.S3_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.S3_SECRET_ACCESS_KEY;
+  const bucket = process.env.S3_BUCKET?.trim();
+  const region = process.env.S3_REGION?.trim() || "us-east-1";
+  const accessKeyId = process.env.S3_ACCESS_KEY_ID?.trim();
+  const secretAccessKey = process.env.S3_SECRET_ACCESS_KEY?.trim();
 
   if (!bucket || !accessKeyId || !secretAccessKey) {
-    throw new Error("S3 media storage is not configured.");
+    throw new Error(
+      "S3 media storage is not configured (S3_BUCKET, S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY are required when MEDIA_DRIVER=s3).",
+    );
   }
 
   return { bucket, region, accessKeyId, secretAccessKey };
@@ -27,7 +32,7 @@ function getClient() {
     const config = getS3Config();
     s3Client = new S3Client({
       region: config.region,
-      endpoint: process.env.S3_ENDPOINT || undefined,
+      endpoint: process.env.S3_ENDPOINT?.trim() || undefined,
       forcePathStyle: process.env.S3_FORCE_PATH_STYLE === "1",
       credentials: {
         accessKeyId: config.accessKeyId,
@@ -39,14 +44,24 @@ function getClient() {
 }
 
 function shouldUseS3() {
-  return process.env.MEDIA_DRIVER === "s3" || Boolean(process.env.S3_BUCKET);
+  const driver = process.env.MEDIA_DRIVER?.trim().toLowerCase();
+  // An explicit MEDIA_DRIVER always wins, so placeholder S3_* values in .env cannot hijack local storage.
+  if (driver === "local") return false;
+  if (driver === "s3") return true;
+
+  // When MEDIA_DRIVER is unset, use S3 only if a complete S3 configuration is present.
+  return Boolean(
+    process.env.S3_BUCKET?.trim() &&
+      process.env.S3_ACCESS_KEY_ID?.trim() &&
+      process.env.S3_SECRET_ACCESS_KEY?.trim(),
+  );
 }
 
 function localPath(objectKey: string) {
   if (!SAFE_KEY.test(objectKey) || objectKey.includes("..")) {
     throw new Error("Invalid media object key.");
   }
-  return path.join(LOCAL_ROOT, ...objectKey.split("/"));
+  return path.join(localRoot(), ...objectKey.split("/"));
 }
 
 export async function storeObject(objectKey: string, body: Uint8Array, contentType: string) {
