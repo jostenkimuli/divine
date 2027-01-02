@@ -36,6 +36,12 @@ for name in DATABASE_URL APP_URL ADMIN_EMAIL ADMIN_PASSWORD ENCRYPTION_KEY; do
   fi
 done
 
+case "$APP_URL" in
+  *localhost*|*127.0.0.1*)
+    echo "WARNING: APP_URL ($APP_URL) points to localhost. Set APP_URL to your public https:// domain in .env so links, metadata and password-reset emails use your domain." >&2
+    ;;
+esac
+
 # Standalone server.js changes cwd to .next/standalone, so MEDIA_ROOT must be absolute.
 if [ -z "${MEDIA_ROOT:-}" ]; then
   export MEDIA_ROOT="$HOME/media/uploads"

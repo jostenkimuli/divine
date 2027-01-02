@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { paramString } from "@/lib/api-handler";
@@ -7,6 +8,7 @@ import { formFieldsFor } from "@/lib/admin/form-fields";
 import { requirePageWrite } from "@/lib/admin/page-auth";
 import { getRecord } from "@/lib/admin/records";
 import { hasPermission } from "@/lib/auth/permissions";
+import { eventRegistrationUrl } from "@/lib/site-url";
 import { EventQrPanel } from "@/components/admin/event-qr-panel";
 
 export default async function AdminEditRecordPage({
@@ -43,6 +45,12 @@ export default async function AdminEditRecordPage({
         <EventQrPanel
           slug={typeof record.slug === "string" ? record.slug : ""}
           title={typeof record.title === "string" ? record.title : "Event"}
+          registrationMode={typeof record.registrationMode === "string" ? record.registrationMode : undefined}
+          targetUrl={
+            typeof record.slug === "string" && record.slug
+              ? eventRegistrationUrl(record.slug, { headers: await headers() })
+              : undefined
+          }
         />
       ) : null}
 

@@ -26,18 +26,38 @@ export function formFieldsFor(resourceKey: string): ResourceFormField[] {
   return getFields(resourceKey)
     .filter((field) => !isHiddenFormField(resourceKey, field))
     .map((field) => {
-      const label =
-        resourceKey === "events" && field.key === "venue"
-          ? "Venue / location"
-          : resourceKey === "events" && field.key === "streamUrl"
-            ? "Live stream URL"
+      const isEventField = (key: string) => resourceKey === "events" && field.key === key;
+      const label = isEventField("venue")
+        ? "Venue / location"
+        : isEventField("streamUrl")
+          ? "Live stream URL"
+          : isEventField("registrationUrl")
+            ? "External registration URL"
             : labelFor(field);
+
+      const optionLabels = isEventField("registrationMode")
+        ? {
+            internal: "Internal (form on this website)",
+            external: "External (link to another website)",
+            none: "None (no online registration)",
+          }
+        : undefined;
+
+      const helpText = isEventField("registrationMode")
+        ? "Internal shows the built-in registration form on this website and saves attendees under Event registrations. External does NOT show that form — it shows a button linking to the External registration URL. None disables online registration."
+        : isEventField("registrationUrl")
+          ? "Required for External registration mode: visitors who click Register are sent to this link. Leave blank if using Internal or None mode."
+          : isEventField("registrationFields")
+            ? "Custom questions for the built-in registration form. Only used when Registration mode is Internal."
+            : undefined;
 
       return {
         key: field.key,
         label,
         sqlType: field.sqlType,
         options: field.options,
+        optionLabels,
+        helpText,
         defaultValue: field.defaultValue,
         required: field.required && !field.virtual,
         hasDefault: field.hasDefault,

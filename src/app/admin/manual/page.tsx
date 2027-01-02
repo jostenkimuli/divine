@@ -167,13 +167,12 @@ export default function AdminManualPage() {
               <Code>settingValue</Code> (and keep the key unchanged unless you know it is needed).
             </p>
             <ul className="list-disc space-y-1 pl-5">
-              <Field name="brand.name / brand.shortName / brand.tagline" note="Ministry name and short name used across the site header/footer/metadata." />
-              <Field name="brand.logo" note="Logo media key/path. Used where the site logo is configured to read from settings." />
-              <Field name="contact.email / contact.phone / contact.whatsapp / contact.address / contact.city / contact.region / contact.country" note="Official contact details shown on Contact/Footer and used for contact links." />
-              <Field name="contact.mapLabel" note="Map label text. Only publish a real map location/pin when the location is verified." />
-              <Field name="contact.officeHours" note="Office hours text shown on contact surfaces." />
-              <Field name="social.youtube / facebook / instagram / x" note="Social links. Leave blank unless an official, approved ministry account exists." />
-              <Field name="publicSiteUrl" note="The public website URL (for example https://example.org). Used for QR codes and share links; keep it correct in production." />
+              <Field name="organization" note="JSON object holding official ministry details: name, shortName, email, phones (array), address, city, timezone, currency. These feed site profile/contact/footer details." />
+              <Field name="description" note="Short ministry description used in metadata/profile." />
+              <Field name="languages" note="Array of languages (e.g. English, Luganda, Kiswahili)." />
+              <Field name="vision / mission / timezoneLabel" note="Vision statement, mission statement, and time zone label shown on public pages." />
+              <Field name="Header/footer logo & brand name" note={<>Logo is managed in <A href="/admin/media-links">Media links</A> (key <Code>brand.logo</Code> — set its URL to the uploaded image URL or media path). Header/footer brand name lines come from content block <Code>layout.footer-intro</Code> (title and summary).</>} />
+              <Field name="Public website URL / QR domain (APP_URL)" note="QR codes and public share links use the APP_URL value from the server .env file (for example https://yourdomain.org), NOT a Site settings row. APP_URL must be set to the real https:// domain on the VPS and PM2 restarted (deploy.sh). There is no publicSiteUrl Site settings key." />
               <Field name="typography" note="Managed by the Fonts & Typography screen (see below) - avoid hand-editing unless necessary." />
             </ul>
             <p className="text-muted">
@@ -304,14 +303,17 @@ export default function AdminManualPage() {
               <Field name="Starts at / Ends at" note="Event start/end date-time. These control event timing and the live-stream button window." />
               <Field name="Venue / location" note="Single location field shown on the event card/detail page. (Do not use a separate address field; legacy address values are still displayed if already stored.)" />
               <Field name="Live stream URL" note="Optional. When set, the event page shows a â€œWatch liveâ€ button only while the event is in session (from start to end; if no end time is set, for 4 hours after start)." />
-              <Field name="Registration mode" note="Choose none, internal, or external. Internal shows the built-in registration form; external uses the Registration URL." />
-              <Field name="Registration URL" note="Used when registration mode is external." />
-              <Field name="Registration fields" note="JSON configuration for internal registration/custom fields (only edit if you understand the expected format)." />
+              <Field name="Registration mode" note="Dropdown with three choices: Internal (form on this website) shows the built-in registration form on /events/<slug> and saves attendees to Event registrations. External (link to another website) does NOT show the built-in form — it shows a button/card linking visitors to the External registration URL. None (no online registration) hides online registration." />
+              <Field name="External registration URL" note="Required when Registration mode is External: paste the full https:// link of the external form/page. If External is chosen with no URL, visitors see a notice to contact the ministry office instead of a form or link." />
+              <Field name="Registration fields" note="Visual custom-field builder (no JSON editing needed) for extra questions on the built-in form. Only applies when Registration mode is Internal." />
               <Field name="Status" note="Draft/Pending review/Published/Archived (dropdown). Only approved published events should be public." />
               <Field name="Image key" note="Optional event poster image media key." />
             </ul>
             <p>
-              Event registrations submitted from the public form are stored in <A href="/admin/event-registrations">Event registrations</A>. The event detail page also provides QR/share links for the event/registration.
+              Event registrations submitted from the built-in (Internal) form are stored in <A href="/admin/event-registrations">Event registrations</A>. External-mode registrations happen on the external site, so they do not appear there.
+            </p>
+            <p className="text-muted">
+              QR codes: every event edit page and public detail page has a QR code (download PNG/SVG) pointing to <Code>https://&lt;domain&gt;/events/&lt;slug&gt;#register</Code>. The domain comes from <Code>APP_URL</Code> in the VPS <Code>.env</Code> (falling back to the proxy/request host header, never intentionally localhost in production). Always verify <Code>APP_URL=&quot;https://&lt;your-domain&gt;&quot;</Code> in <Code>.env</Code> and re-run <Code>bash deploy/cloudpanel/deploy.sh</Code> after changing it.
             </p>
           </>
         }
@@ -405,7 +407,7 @@ export default function AdminManualPage() {
           <>
             <ul className="list-disc space-y-1 pl-5">
               <Field name="Upload/manage files" note={<>Use <A href="/admin/media">Media library</A> to upload and manage images/files. Media records store the file key/path used by the site.</>} />
-              <Field name="Using an uploaded image" note={<>Copy the media key (or the value expected by the field) into the relevant recordâ€™s image field (for example an event <Code>imageKey</Code>, content block image key, or site setting <Code>brand.logo</Code>).</>} />
+              <Field name="Using an uploaded image" note={<>Copy the media key (or the value expected by the field) into the relevant recordâ€™s image field (for example an event <Code>imageKey</Code> or a CMS content block/item image field). For the site logo, update the <Code>brand.logo</Code> entry in <A href="/admin/media-links">Media links</A>.</>} />
               <Field name="Media/video links" note={<>Use <A href="/admin/media-links">Media &amp; video links</A> for managed external media/link records (YouTube/video/link entries) where used by the site.</>} />
               <Field name="Accessibility" note="When a field supports alt/caption text, provide clear, descriptive text. Do not upload sensitive documents to public media." />
             </ul>

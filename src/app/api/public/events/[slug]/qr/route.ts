@@ -1,15 +1,10 @@
 import { NextResponse } from "next/server";
 import QRCode from "qrcode";
 import { getEventBySlug } from "@/lib/public-content";
+import { eventRegistrationUrl } from "@/lib/site-url";
 
 export const runtime = "nodejs";
-
-function siteUrl(request: Request) {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (configured) return configured.replace(/\/$/, "");
-  const url = new URL(request.url);
-  return `${url.protocol}//${url.host}`;
-}
+export const dynamic = "force-dynamic";
 
 export async function GET(
   request: Request,
@@ -22,7 +17,7 @@ export async function GET(
   }
 
   const url = new URL(request.url);
-  const target = `${siteUrl(request)}/events/${encodeURIComponent(event.slug)}#register`;
+  const target = eventRegistrationUrl(event.slug, { headers: request.headers, requestUrl: request.url });
   const format = url.searchParams.get("format") === "png" ? "png" : "svg";
   const download = url.searchParams.get("download") === "1";
   const filename = `${event.slug}-registration-qr.${format}`;

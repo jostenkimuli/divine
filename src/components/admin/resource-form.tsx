@@ -12,6 +12,8 @@ export type ResourceFormField = {
   label: string;
   sqlType: string;
   options?: string[];
+  optionLabels?: Record<string, string>;
+  helpText?: string;
   defaultValue?: string;
   required: boolean;
   hasDefault?: boolean;
@@ -126,7 +128,10 @@ export function ResourceForm({
           ? optionsWithCurrent(field.options, selectedOption)
           : undefined;
         return (
-        <div key={field.key} className={field.sqlType.includes("json") ? "sm:col-span-2" : undefined}>
+        <div
+          key={field.key}
+          className={field.sqlType.includes("json") || field.helpText ? "sm:col-span-2" : undefined}
+        >
           {!isRegistrationBuilder ? (
             <label htmlFor={`field-${field.key}`} className="text-sm font-semibold text-navy">
               {field.label}
@@ -144,7 +149,7 @@ export function ResourceForm({
               <option value="">Choose…</option>
               {optionChoices.map((option) => (
                 <option key={option} value={option}>
-                  {formatOptionLabel(option)}
+                  {field.optionLabels?.[option] ?? formatOptionLabel(option)}
                 </option>
               ))}
             </select>
@@ -191,6 +196,9 @@ export function ResourceForm({
 
           {field.sensitive && isEdit ? (
             <p className="mt-1 text-xs text-muted">Leave blank to keep the existing protected value.</p>
+          ) : null}
+          {field.helpText ? (
+            <p className="mt-1.5 text-xs leading-5 text-muted">{field.helpText}</p>
           ) : null}
         </div>
         );

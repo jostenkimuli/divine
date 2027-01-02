@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, Download, MapPin, PlayCircle, QrCode } from "lucide-react";
 import { EventRegistrationForm } from "@/components/forms/event-registration-form";
@@ -7,7 +8,10 @@ import { PageHero } from "@/components/ui/page-hero";
 import { formatEventDate } from "@/lib/format";
 import { resolveMediaImage } from "@/lib/media";
 import { getEventBySlug } from "@/lib/public-content";
+import { eventRegistrationUrl } from "@/lib/site-url";
 import { normalizeRegistrationFields } from "@/lib/validation";
+
+export const dynamic = "force-dynamic";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -31,9 +35,16 @@ export default async function EventDetailPage({ params }: PageProps) {
   const posterUrl = resolveMediaImage(null, event.imageKey);
   const customFields = normalizeRegistrationFields((event as Record<string, unknown>).registrationFields);
   const qrPath = `/api/public/events/${encodeURIComponent(event.slug)}/qr`;
-  const registrationUrl = `/events/${event.slug}#register`;
+  const publicRegistrationUrl = eventRegistrationUrl(event.slug, { headers: await headers() });
   const hasRegistration = event.registrationMode === "internal";
-  const hasExternalRegistration = event.registrationMode === "external" && Boolean(event.registrationUrl);
+  const isExternalMode = event.registrationMode === "external";
+  const hasExternalRegistration = isExternalMode && Boolean(event.registrationUrl?.trim());
+  const qrHeading = hasRegistration ? "Scan to register" : isExternalMode ? "Scan for registration" : "Share this event";
+  const qrDescription = hasRegistration
+    ? "Scan this QR code to open this event’s registration form on a phone."
+    : isExternalMode
+      ? "Scan this QR code to open this event page on a phone and continue to registration."
+      : "Scan this QR code to open this event page on a phone and share the details.";
   // eslint-disable-next-line react-hooks/purity -- server render checks current time to show the live stream button during an active event.
   const now = Date.now();
   const startsAtMs = event.startsAt.getTime();
@@ -101,10 +112,10 @@ export default async function EventDetailPage({ params }: PageProps) {
                   <div className="min-w-0">
                     <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-burgundy">
                       <QrCode className="size-3.5" aria-hidden="true" />
-                      Scan to register
+                      {qrHeading}
                     </p>
-                    <p className="mt-2 text-sm leading-6 text-muted">Scan this QR code to open this event page on a phone and register attendance.</p>
-                    <p className="mt-2 break-all text-xs text-muted">{registrationUrl}</p>
+                    <p className="mt-2 text-sm leading-6 text-muted">{qrDescription}</p>
+                    <p className="mt-2 break-all text-xs text-muted">{publicRegistrationUrl}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <a href={`${qrPath}?download=1&format=png`} className="inline-flex items-center gap-1.5 rounded-md border border-line px-3 py-2 text-xs font-bold text-navy hover:bg-gold-pale">
                         <Download className="size-3.5" aria-hidden="true" /> PNG
@@ -134,6 +145,14 @@ export default async function EventDetailPage({ params }: PageProps) {
                       Watch live
                     </a>
                   ) : null}
+                  {hasRegistration ? (
+                    <a
+                      href="#register-form"
+                      className="inline-flex rounded-lg bg-navy px-5 py-3 text-sm font-bold text-white hover:bg-navy-light"
+                    >
+                      Register for this event
+                    </a>
+                  ) : null}
                   {hasExternalRegistration ? (
                     <a
                       href={event.registrationUrl!}
@@ -148,8 +167,34 @@ export default async function EventDetailPage({ params }: PageProps) {
               </div>
 
               {hasRegistration ? (
-                <div className="mt-6">
+                <div id="register-form" className="mt-6 scroll-mt-6">
                   <EventRegistrationForm slug={event.slug} eventTitle={event.title} customFields={customFields} />
+                </div>
+              ) : isExternalMode ? (
+                <div className="mt-6 rounded-xl border border-line bg-white p-6 shadow-card sm:p-7">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-burgundy">Event registration</p>
+                  <h2 className="mt-2 font-display text-2xl font-semibold text-navy">Register for {event.title}</h2>
+                  {hasExternalRegistration ? (
+                    <>
+                      <p className="mt-2 text-sm leading-6 text-muted">
+                        Registration for this event is handled on our external registration page. Click below to continue and complete your registration.
+                      </p>
+                      <div className="mt-5">
+                        <a
+                          href={event.registrationUrl!}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                          className="inline-flex items-center justify-center rounded-lg bg-burgundy px-6 py-3 text-sm font-bold text-white transition hover:bg-burgundy-dark"
+                        >
+                          Continue to registration
+                        </a>
+                      </div>
+                    </>
+                  ) : (
+                    <p className="mt-2 text-sm leading-6 text-muted">
+                      The external registration link for this event has not been published yet. Please contact the ministry office for help with registration.
+                    </p>
+                  )}
                 </div>
               ) : event.registrationMode === "none" ? (
                 <div className="mt-6 rounded-xl border border-line bg-white p-6 shadow-card">

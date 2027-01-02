@@ -82,6 +82,14 @@ export default async function EventsPage() {
                         <ArrowUpRight className="size-4" aria-hidden="true" />
                       </Link>
                     ) : null}
+                    {event.registrationMode === "internal" ? (
+                      <Link
+                        href={`/events/${event.slug}#register`}
+                        className="text-sm font-bold text-navy hover:underline"
+                      >
+                        {labels.register || "Register"}
+                      </Link>
+                    ) : null}
                     {event.registrationMode === "external" && event.registrationUrl && labels.register ? (
                       <a
                         href={event.registrationUrl}
