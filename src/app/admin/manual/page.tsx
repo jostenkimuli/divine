@@ -68,6 +68,7 @@ const toc = [
   { id: "services", label: "Services & service pages" },
   { id: "ministries", label: "Ministries & ministry pages" },
   { id: "events", label: "Events & registrations" },
+  { id: "event-registrations", label: "Event registrations & export" },
   { id: "worship", label: "Worship / live / sermons" },
   { id: "devotionals", label: "Devotionals" },
   { id: "giving", label: "Giving page" },
@@ -315,6 +316,28 @@ export default function AdminManualPage() {
             <p className="text-muted">
               QR codes: every event edit page and public detail page has a QR code (download PNG/SVG) pointing to <Code>https://&lt;domain&gt;/events/&lt;slug&gt;#register</Code>. The domain comes from <Code>APP_URL</Code> in the VPS <Code>.env</Code> (falling back to the proxy/request host header, never intentionally localhost in production). Always verify <Code>APP_URL=&quot;https://&lt;your-domain&gt;&quot;</Code> in <Code>.env</Code> and re-run <Code>bash deploy/cloudpanel/deploy.sh</Code> after changing it.
             </p>
+          </>
+        }
+      />
+
+      <ManualSection
+        id="event-registrations"
+        title="Event registrations & Excel export"
+        audience="Admin only"
+        body={
+          <>
+            <p>
+              Open <A href="/admin/event-registrations">Event registrations</A> to manage everyone who registered through the built-in (Internal) event form. Registrations from External-mode events happen on the external website, so they never appear here.
+            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <Field name="One card per event" note="Every event gets its own card (newest event dates first), even before anyone has registered. Each card lists only its own attendees in alphabetical order, with pagination (10 rows per page)." />
+              <Field name="Event name + search box" note="On each card header, the event name sits immediately to the left of that card's search input. Typing filters that event's rows instantly (matches name, phone, WhatsApp, email, place of residence, status, and custom answers)." />
+              <Field name="Table columns" note="Shows Name, Phone, WhatsApp, Email, Place of Residence, Status, and Registered date/time (Africa/Kampala time zone). Internal identifiers (ID, Event ID, Member ID) are never displayed." />
+              <Field name="Actions column" note="Contains only the Details button (no Edit or Delete buttons in the list). Details opens the registration detail page with the event summary, all attendee fields, custom question answers with their question labels, and timestamps (still no internal IDs)." />
+              <Field name="Updating a status or detail" note="On the Details page, authorised users (submissions:write plus sensitive:read, e.g. super_admin, admin, pastor) see an Edit / update status button leading to the edit form, where Status is a dropdown: registered, waitlisted, attended, or cancelled." />
+              <Field name="Export Excel button" note="Each card has an Export Excel button that downloads a real .xlsx workbook named <slug>-registrations-YYYY-MM-DD.xlsx for that event only. It includes ALL registrations for that event (not just the filtered/visible page), a frozen navy header row, adjusted column widths, readable status labels and Kampala timestamps, plus a column per custom question using the question label. ID, Event ID, and Member ID are not exported. Cells starting with =, +, -, or @ are stored as plain text (never executed as formulas). Requires sensitive:read (super_admin, admin, pastor); the server enforces this and logs an audit entry for each export." />
+              <Field name="Protected roles" note="Roles with submissions:read but without sensitive:read (such as editor) can open the page and read name/status/date columns, but contact details and custom answers show as Protected and the Export Excel button is hidden. Opening Export directly via URL returns a 403 error for them too." />
+            </ul>
           </>
         }
       />
